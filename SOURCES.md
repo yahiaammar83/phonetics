@@ -63,6 +63,10 @@ All 44 recordings are from Wikimedia Commons under free licences. Each clip was 
 | 43 | /w/ | [Voiced labio-velar approximant.ogg](https://commons.wikimedia.org/wiki/File:Voiced_labio-velar_approximant.ogg) | Peter Isotalo | CC BY-SA 3.0 | قصّ + تطبيع + MP3 |
 | 44 | /j/ | [Palatal approximant.ogg](https://commons.wikimedia.org/wiki/File:Palatal_approximant.ogg) | karmosin | CC BY-SA 3.0 | قصّ + تطبيع + MP3 |
 
+المقاطع المدمجة (الأصوات المزدوجة) أعمال مشتقة من تسجيلات CC BY-SA، وتبقى تحت نفس ترخيص المصدر.
+
+The composite clips (the eight diphthongs) are derivatives of CC BY-SA recordings and stay under the same source licence.
+
 ملفات المصدر الكاملة مع SHA1 وأرقام التحقق موجودة في `sources.json`.
 
 Full machine-readable manifest, including Commons SHA1 per source file and the verification scores, is in `sources.json`.
