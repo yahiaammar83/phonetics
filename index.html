@@ -708,6 +708,122 @@
         .hidden {
             display: none !important;
         }
+    
+        /* ==== المصادر والتراخيص ==== */
+        .credits-link {
+            display: inline-block;
+            margin-top: 0.75rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #e2e8f0;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.45rem 1rem;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .credits-link:active { background: rgba(255, 255, 255, 0.2); }
+
+        .credits-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(3px);
+            display: none;
+            z-index: 200;
+            padding: 1rem;
+            align-items: center;
+            justify-content: center;
+        }
+        .credits-overlay.open { display: flex; }
+
+        .credits-sheet {
+            background: #fff;
+            color: var(--text-main);
+            width: 100%;
+            max-width: 560px;
+            max-height: 88vh;
+            display: flex;
+            flex-direction: column;
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 45px rgba(2, 132, 199, 0.3);
+            overflow: hidden;
+        }
+        .credits-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.9rem 1rem;
+            background: linear-gradient(135deg, #0284c7, #0369a1);
+            color: #fff;
+        }
+        .credits-head h2 { font-size: 1rem; font-weight: 800; margin: 0; }
+        .credits-close {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #fff;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 1rem;
+            cursor: pointer;
+            flex: none;
+        }
+        .credits-body { overflow-y: auto; padding: 0.75rem 1rem 1rem; }
+        .credits-intro {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            background: #f0f9ff;
+            border-radius: var(--radius-sm);
+            padding: 0.6rem 0.7rem;
+            margin-bottom: 0.8rem;
+        }
+        .credit-row {
+            display: flex;
+            gap: 0.6rem;
+            padding: 0.55rem 0;
+            border-bottom: 1px solid #e2e8f0;
+            align-items: flex-start;
+        }
+        .credit-row:last-child { border-bottom: none; }
+        .credit-ipa {
+            flex: none;
+            min-width: 58px;
+            font-weight: 800;
+            color: var(--primary-dark);
+            background: var(--primary-light);
+            border-radius: var(--radius-sm);
+            text-align: center;
+            padding: 0.2rem 0.35rem;
+            font-size: 0.85rem;
+        }
+        .credit-main { flex: 1; min-width: 0; }
+        .credit-file {
+            font-size: 0.78rem;
+            color: var(--text-main);
+            word-break: break-word;
+            direction: ltr;
+            text-align: right;
+            unicode-bidi: isolate;
+        }
+        .credit-meta {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            margin-top: 0.15rem;
+        }
+        .credit-meta a { color: var(--primary-dark); }
+        .credit-note { font-size: 0.72rem; color: var(--accent-dark); font-weight: 700; margin-top: 0.15rem; }
+        .credits-foot {
+            padding: 0.7rem 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+        .credits-foot a { color: var(--primary-dark); font-weight: 700; }
     </style>
 </head>
 <body>
@@ -832,7 +948,25 @@
         <div class="footer-note">
             يعمل التطبيق بالكامل بدون إنترنت • بلهجة أمريكية (en-US) • بالتوفيق لأبطالنا الصغار 🌟
         </div>
+        <div>
+            <button class="credits-link" onclick="openCredits()">📜 المصادر والتراخيص</button>
+        </div>
     </footer>
+
+    <!-- نافذة المصادر والتراخيص -->
+    <div id="creditsOverlay" class="credits-overlay" onclick="if (event.target === this) closeCredits()">
+        <div class="credits-sheet" role="dialog" aria-modal="true" aria-labelledby="creditsTitle">
+            <div class="credits-head">
+                <h2 id="creditsTitle">📜 المصادر والتراخيص</h2>
+                <button class="credits-close" onclick="closeCredits()" aria-label="إغلاق">✕</button>
+            </div>
+            <div class="credits-body" id="creditsBody"></div>
+            <div class="credits-foot">
+                كل التسجيلات من ويكيميديا كومنز برخص حرة ·
+                <a href="https://github.com/yahiaammar83/phonetics/blob/main/SOURCES.md" target="_blank" rel="noopener">الملف الكامل للمصادر</a>
+            </div>
+        </div>
+    </div>
 
     <!-- رسالة سريعة -->
     <div id="toast">جاري التشغيل...</div>
@@ -1631,6 +1765,66 @@ const PHON={"aɪ": "data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYyL
                 feedback.classList.add('error');
             }
         }
+
+
+        /* =========================================================
+           6-ب) المصادر والتراخيص (تسجيلات ويكيميديا كومنز)
+           ========================================================= */
+        const CREDITS = [{"ipa":"/iː/","kind":"recording","made_from":[],"sources":[{"file":"Close front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Close_front_unrounded_vowel.ogg"}]},{"ipa":"/ɪ/","kind":"recording","made_from":[],"sources":[{"file":"Near-close near-front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg"}]},{"ipa":"/ʊ/","kind":"recording","made_from":[],"sources":[{"file":"Near-close near-back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-back_rounded_vowel.ogg"}]},{"ipa":"/uː/","kind":"recording","made_from":[],"sources":[{"file":"Close back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Close_back_rounded_vowel.ogg"}]},{"ipa":"/e/","kind":"recording","made_from":[],"sources":[{"file":"Open-mid front unrounded vowel.ogg","author":"Terfili","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg"}]},{"ipa":"/ə/","kind":"recording","made_from":[],"sources":[{"file":"Mid-central vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Mid-central_vowel.ogg"}]},{"ipa":"/ɜː/","kind":"recording","made_from":[],"sources":[{"file":"Open-mid central unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open-mid_central_unrounded_vowel.ogg"}]},{"ipa":"/ɔː/","kind":"recording","made_from":[],"sources":[{"file":"Open-mid back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open-mid_back_rounded_vowel.ogg"}]},{"ipa":"/æ/","kind":"recording","made_from":[],"sources":[{"file":"Near-open front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg"}]},{"ipa":"/ʌ/","kind":"recording","made_from":[],"sources":[{"file":"Open-mid back unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open-mid_back_unrounded_vowel.ogg"}]},{"ipa":"/ɑː/","kind":"recording","made_from":[],"sources":[{"file":"Open back unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open_back_unrounded_vowel.ogg"}]},{"ipa":"/ɒ/","kind":"recording","made_from":[],"sources":[{"file":"Open back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open_back_rounded_vowel.ogg"}]},{"ipa":"/eɪ/","kind":"composite","made_from":["/e/","/ɪ/"],"sources":[{"file":"Open-mid front unrounded vowel.ogg","author":"Terfili","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg"},{"file":"Near-close near-front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg"}]},{"ipa":"/aɪ/","kind":"composite","made_from":["/æ/","/ɪ/"],"sources":[{"file":"Near-open front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg"},{"file":"Near-close near-front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg"}]},{"ipa":"/ɔɪ/","kind":"composite","made_from":["/ɔː/","/ɪ/"],"sources":[{"file":"Open-mid back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open-mid_back_rounded_vowel.ogg"},{"file":"Near-close near-front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg"}]},{"ipa":"/aʊ/","kind":"composite","made_from":["/æ/","/ʊ/"],"sources":[{"file":"Near-open front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-open_front_unrounded_vowel.ogg"},{"file":"Near-close near-back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-back_rounded_vowel.ogg"}]},{"ipa":"/əʊ/","kind":"composite","made_from":["/ə/","/ʊ/"],"sources":[{"file":"Mid-central vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Mid-central_vowel.ogg"},{"file":"Near-close near-back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-back_rounded_vowel.ogg"}]},{"ipa":"/ɪə/","kind":"composite","made_from":["/ɪ/","/ə/"],"sources":[{"file":"Near-close near-front unrounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-front_unrounded_vowel.ogg"},{"file":"Mid-central vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Mid-central_vowel.ogg"}]},{"ipa":"/eə/","kind":"composite","made_from":["/e/","/ə/"],"sources":[{"file":"Open-mid front unrounded vowel.ogg","author":"Terfili","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Open-mid_front_unrounded_vowel.ogg"},{"file":"Mid-central vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Mid-central_vowel.ogg"}]},{"ipa":"/ʊə/","kind":"composite","made_from":["/ʊ/","/ə/"],"sources":[{"file":"Near-close near-back rounded vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Near-close_near-back_rounded_vowel.ogg"},{"file":"Mid-central vowel.ogg","author":"Denelson83","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Mid-central_vowel.ogg"}]},{"ipa":"/p/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless bilabial plosive.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_bilabial_plosive.ogg"}]},{"ipa":"/b/","kind":"recording","made_from":[],"sources":[{"file":"Voiced bilabial plosive.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_bilabial_plosive.ogg"}]},{"ipa":"/t/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless alveolar plosive.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_plosive.ogg"}]},{"ipa":"/d/","kind":"recording","made_from":[],"sources":[{"file":"Voiced alveolar plosive.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_alveolar_plosive.ogg"}]},{"ipa":"/k/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless velar plosive.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_velar_plosive.ogg"}]},{"ipa":"/g/","kind":"recording","made_from":[],"sources":[{"file":"Voiced velar plosive.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_velar_plosive.ogg"}]},{"ipa":"/f/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless labiodental fricative.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_labiodental_fricative.ogg"}]},{"ipa":"/v/","kind":"recording","made_from":[],"sources":[{"file":"Voiced labiodental fricative.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_labiodental_fricative.ogg"}]},{"ipa":"/θ/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless dental fricative.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_dental_fricative.ogg"}]},{"ipa":"/ð/","kind":"recording","made_from":[],"sources":[{"file":"Voiced dental fricative.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_dental_fricative.ogg"}]},{"ipa":"/s/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless alveolar sibilant.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_alveolar_sibilant.ogg"}]},{"ipa":"/z/","kind":"recording","made_from":[],"sources":[{"file":"Voiced alveolar sibilant.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_alveolar_sibilant.ogg"}]},{"ipa":"/ʃ/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless palato-alveolar sibilant.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_sibilant.ogg"}]},{"ipa":"/ʒ/","kind":"recording","made_from":[],"sources":[{"file":"Voiced palato-alveolar sibilant.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_sibilant.ogg"}]},{"ipa":"/tʃ/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless palato-alveolar affricate.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/3.0","page":"https://commons.wikimedia.org/wiki/File:Voiceless_palato-alveolar_affricate.ogg"}]},{"ipa":"/dʒ/","kind":"recording","made_from":[],"sources":[{"file":"Voiced palato-alveolar affricate.ogg","author":"Octane (English Wikipedia)","license":"Public domain","licenseUrl":null,"page":"https://commons.wikimedia.org/wiki/File:Voiced_palato-alveolar_affricate.ogg"}]},{"ipa":"/m/","kind":"recording","made_from":[],"sources":[{"file":"Bilabial nasal.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Bilabial_nasal.ogg"}]},{"ipa":"/n/","kind":"recording","made_from":[],"sources":[{"file":"Alveolar nasal.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Alveolar_nasal.ogg"}]},{"ipa":"/ŋ/","kind":"recording","made_from":[],"sources":[{"file":"Velar nasal.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Velar_nasal.ogg"}]},{"ipa":"/h/","kind":"recording","made_from":[],"sources":[{"file":"Voiceless glottal fricative.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiceless_glottal_fricative.ogg"}]},{"ipa":"/l/","kind":"recording","made_from":[],"sources":[{"file":"Alveolar lateral approximant.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Alveolar_lateral_approximant.ogg"}]},{"ipa":"/r/","kind":"recording","made_from":[],"sources":[{"file":"Voiced alveolar non-sibilant fricative.oga","author":"Fête Phung","license":"CC BY-SA 4.0","licenseUrl":"https://creativecommons.org/licenses/by-sa/4.0","page":"https://commons.wikimedia.org/wiki/File:Voiced_alveolar_non-sibilant_fricative.oga"}]},{"ipa":"/w/","kind":"recording","made_from":[],"sources":[{"file":"Voiced labio-velar approximant.ogg","author":"Peter Isotalo","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Voiced_labio-velar_approximant.ogg"}]},{"ipa":"/j/","kind":"recording","made_from":[],"sources":[{"file":"Palatal approximant.ogg","author":"karmosin","license":"CC BY-SA 3.0","licenseUrl":"http://creativecommons.org/licenses/by-sa/3.0/","page":"https://commons.wikimedia.org/wiki/File:Palatal_approximant.ogg"}]}];
+
+        function escHtml(s) {
+            return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        }
+
+        function creditSourceHtml(s) {
+            return `
+                <div class="credit-file">${escHtml(s.file)}</div>
+                <div class="credit-meta">
+                    ${escHtml(s.author)} ·
+                    <a href="${escHtml(s.licenseUrl || '#')}" target="_blank" rel="noopener">${escHtml(s.license)}</a> ·
+                    <a href="${escHtml(s.page)}" target="_blank" rel="noopener">المصدر على كومنز</a>
+                </div>`;
+        }
+
+        function renderCredits() {
+            const body = document.getElementById('creditsBody');
+            if (body.dataset.done) return;
+            const intro = `
+                <div class="credits-intro">
+                    تسجيلات الأصوات الـ44 من <strong>ويكيميديا كومنز</strong> برخص حرة.
+                    كل مقطع اتعدّل: اتقصّر على أول نطق واحد، واتعمل له تطبيع للصوت، واتحوّل لـMP3 أحادي.
+                    الأصوات المزدوجة الثمانية مدمجة من تسجيلين من نفس المجموعة.
+                    أسماء الملفات والمؤلفين والتراخيص مكتوبة زي ما هي على كومنز.
+                </div>`;
+            const rows = CREDITS.map(c => {
+                const note = c.kind === 'composite'
+                    ? `<div class="credit-note">مدمج من ${escHtml((c.made_from || []).join(' + '))} (تلاشي 70ms)</div>`
+                    : '';
+                return `
+                <div class="credit-row">
+                    <div class="credit-ipa ltr">${escHtml(c.ipa)}</div>
+                    <div class="credit-main">
+                        ${c.sources.map(creditSourceHtml).join('')}
+                        ${note}
+                    </div>
+                </div>`;
+            }).join('');
+            body.innerHTML = intro + rows;
+            body.dataset.done = '1';
+        }
+
+        function openCredits() {
+            renderCredits();
+            document.getElementById('creditsOverlay').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeCredits() {
+            document.getElementById('creditsOverlay').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') closeCredits(); });
 
         /* =========================================================
            7. التشغيل الأولي عند تحميل الصفحة
