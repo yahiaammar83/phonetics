@@ -1,4 +1,4 @@
-const CACHE = "phonetics-v4";
+const CACHE = "phonetics-v5";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./sw.js"];
 
 self.addEventListener("install", e => {
