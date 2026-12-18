@@ -1,18 +1,33 @@
 {
-  "name": "أصوات الإنجليزية — فونكس وصوتيات",
-  "short_name": "الصوتيات",
-  "description": "تطبيق لتعليم أصوات الإنجليزية: الحروف والفونكس، الأصوات الـ44 بالـIPA، النبر والنغمة، وتدريبات بالصوت.",
+  "name": "مغامرة الصوتيات - الـ 44 صوت الإنجليزي",
+  "short_name": "مغامرة الصوتيات",
+  "description": "تطبيق مستر يحيى أبوعمار لتعليم الـ44 صوتاً في اللغة الإنجليزية: شرح عربي، كلمات وأمثلة، تسجيلات حقيقية لكل صوت، وتدريبات تفاعلية.",
   "lang": "ar",
   "dir": "rtl",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f4f1ea",
-  "theme_color": "#0e7c6b",
+  "background_color": "#e0f2fe",
+  "theme_color": "#0284c7",
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
