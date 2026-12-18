@@ -1,5 +1,5 @@
-const CACHE = "phonetics-v1";
-const FILES = ["./", "./index.html", "./sw.js"];
+const CACHE = "phonetics-v2";
+const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-512-maskable.png", "./sw.js"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
