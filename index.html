@@ -215,6 +215,14 @@ table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:7px 5px;
 table.mini th{background:#faf8f3;font-size:.8rem;color:var(--muted);font-weight:600}
 table.ctab th .lb{display:block}
 table.ctab th .sub{display:block;font-size:.5rem;font-weight:500;color:var(--muted)}
+@media (max-width:440px){
+  table.ctab{min-width:0}
+  table.ctab .cell small{display:none}
+  table.ctab .cell{min-width:0;min-height:32px;padding:4px 0;font-size:.92rem}
+  table.ctab thead th{font-size:.52rem;padding:4px 0}
+  table.ctab tbody th{font-size:.55rem;padding:4px 1px;width:44px}
+  table.ctab td{padding:2px 1px}
+}
 table.mini td.ltr{direction:ltr;text-align:left;font-family:"Charis SIL","Doulos SIL","Segoe UI",serif}
 
 /* phonics grid */
