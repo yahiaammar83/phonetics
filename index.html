@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e7c6b">
+<meta name="description" content="دليل كامل لصوتيات الإنجليزية: الأصوات الـ44 بالـIPA، النطق، أزواج الفرق، النبر والتنغيم، الكلام المتصل، وأخطاء الناطقين بالعربية، مع صوت وتدريبات.">
+<title>الصوتيات الإنجليزية — دليل النطق الكامل</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230e7c6b'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle' fill='%23fff' font-family='serif'%3Eʃ%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f4f1ea; --card:#fff; --ink:#182430; --muted:#5f6d7a; --line:#e3ddd1;
+  --brand:#0e7c6b; --brand-2:#0a5a4d; --accent:#c2410c; --gold:#b45309;
+  --ok:#15803d; --bad:#b91c1c; --radius:18px; --shadow:0 2px 10px rgba(24,36,48,.07);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic","Noto Sans Arabic",Arial,sans-serif;
+  line-height:1.8;font-size:17px;padding-bottom:86px;
+}
+h1,h2,h3,h4{line-height:1.45;margin:0 0 .5em}
+h2{font-size:1.3rem}
+h3{font-size:1.1rem}
+p{margin:0 0 .9em}
+a{color:var(--brand-2)}
+.ipa{font-family:"Charis SIL","Doulos SIL","Segoe UI","Times New Roman",serif;font-size:1.15em;letter-spacing:.02em;direction:ltr;display:inline-block}
+.en{font-family:"Segoe UI",Tahoma,Arial,sans-serif;direction:ltr;display:inline-block;font-weight:600}
+
+/* header */
+header.top{
+  position:sticky;top:0;z-index:40;background:linear-gradient(160deg,var(--brand),var(--brand-2));
+  color:#fff;padding:12px 16px 14px;box-shadow:0 3px 14px rgba(10,60,52,.25);
+  padding-top:calc(12px + env(safe-area-inset-top));
+}
+header.top .row{display:flex;align-items:center;gap:10px}
+header.top .ttl{flex:1;min-width:0}
+header.top h1{font-size:1.05rem;margin:0;font-weight:700}
+header.top .sub{font-size:.78rem;opacity:.85;margin-top:1px}
+.hbtn{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);color:#fff;
+  border-radius:12px;padding:8px 10px;font-size:.8rem;font-family:inherit;cursor:pointer;
+  min-height:40px;display:inline-flex;align-items:center;gap:6px;
+}
+.hbtn[aria-pressed="true"]{background:#fff;color:var(--brand-2);font-weight:700}
+
+/* layout */
+main{padding:14px 14px 20px;max-width:820px;margin:0 auto}
+.view{display:none;animation:fade .18s ease}
+.view.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 15px;margin:0 0 13px;box-shadow:var(--shadow)}
+.card.tight{padding:12px}
+.lead{color:var(--muted);font-size:.94rem}
+.hint{background:#f0f7f5;border:1px solid #cfe6e0;border-radius:14px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+.warn{background:#fff7ed;border:1px solid #fed7aa;border-radius:14px;padding:10px 12px;font-size:.9rem;margin:10px 0}
+ul,ol{margin:.2em 0 .9em;padding-inline-start:1.25em}
+li{margin-bottom:.35em}
+.back{display:inline-flex;align-items:center;gap:6px;background:none;border:0;color:var(--brand-2);font:inherit;font-weight:700;padding:8px 0;cursor:pointer}
+.sec-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.sec-head .em{font-size:1.4rem}
+
+/* home tiles */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:4px 0 14px}
+.tile{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:13px 12px;text-align:right;cursor:pointer;font-family:inherit;color:inherit;
+  box-shadow:var(--shadow);min-height:104px;display:flex;flex-direction:column;gap:4px;
+}
+.tile .em{font-size:1.5rem;line-height:1}
+.tile b{font-size:.98rem}
+.tile span{font-size:.76rem;color:var(--muted);line-height:1.5}
+.tile:active{transform:scale(.985)}
+.tile.wide{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;gap:12px}
+
+/* generic buttons */
+.btn{
+  font-family:inherit;font-size:1rem;border-radius:14px;border:1px solid var(--line);
+  background:#fff;color:var(--ink);padding:11px 15px;cursor:pointer;min-height:46px;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:active{transform:scale(.98)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.btn.ghost{background:#f3efe6}
+.btn.sm{min-height:38px;padding:7px 12px;font-size:.85rem;border-radius:11px}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}
+
+/* sound chips / word buttons */
+.chip{
+  font-family:inherit;background:#fff;border:1.5px solid var(--line);border-radius:14px;
+  padding:9px 12px;cursor:pointer;color:var(--ink);display:inline-flex;align-items:center;gap:7px;
+  min-height:44px;font-size:1rem;
+}
+.chip .ipa{font-size:1.05rem}
+.chip:active{border-color:var(--brand)}
+.word{
+  font-family:inherit;direction:ltr;background:#f7f5ef;border:1.5px solid var(--line);
+  border-radius:13px;padding:9px 12px;cursor:pointer;color:var(--ink);min-height:44px;
+  display:inline-flex;align-items:center;gap:8px;font-size:1rem;font-weight:600;
+}
+.word .sp{font-size:.85rem;color:var(--brand-2)}
+.word:active{background:#eef6f4;border-color:var(--brand)}
+.say{font-size:.9rem;opacity:.7}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+
+/* consonant table */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
+table.ctab{border-collapse:collapse;width:100%;min-width:330px;font-size:.72rem}
+table.ctab th,table.ctab td{border:1px solid var(--line);padding:4px;text-align:center;vertical-align:middle}
+table.ctab thead th{background:#f3efe6;font-weight:700;font-size:.6rem;line-height:1.25;padding:5px 1px}
+table.ctab thead th:first-child{position:sticky;right:0;z-index:3}
+table.ctab tbody th{background:#faf8f3;font-weight:600;font-size:.6rem;text-align:right;padding:5px 3px;line-height:1.25;white-space:nowrap;position:sticky;right:0;z-index:2;box-shadow:-1px 0 0 var(--line) inset}
+table.ctab td{padding:3px}
+table.ctab .cell{
+  width:100%;min-width:34px;min-height:38px;border:0;background:none;border-radius:9px;cursor:pointer;
+  font-family:"Charis SIL","Doulos SIL","Segoe UI",serif;font-size:.98rem;color:var(--ink);padding:5px 1px;
+}
+table.ctab .cell.vd{background:#eef6f4}
+table.ctab .cell:active{background:#d9ece7}
+table.ctab .cell small{display:block;font-size:.5rem;color:var(--muted);font-family:inherit;direction:rtl}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0 2px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px;border:1px solid var(--line)}
+
+/* vowel chart */
+.quad{position:relative;width:100%;max-width:460px;margin:26px auto 26px;aspect-ratio:1/.86}
+.quad .shape{position:absolute;inset:0;background:#eef6f4;border:2px solid #bfd9d2;
+  clip-path:polygon(2% 0,98% 0,72% 100%,28% 100%);}
+.quad .vbtn{
+  position:absolute;transform:translate(-50%,-50%);border:1.5px solid #9fc6bd;background:#fff;
+  border-radius:50%;width:44px;height:44px;cursor:pointer;font-family:"Charis SIL","Doulos SIL","Segoe UI",serif;
+  font-size:.95rem;color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.08);padding:0;
+}
+.quad .vbtn.lng{background:#0e7c6b;color:#fff;border-color:#0a5a4d}
+.quad .vbtn:active{transform:translate(-50%,-50%) scale(.94)}
+.quad .ax{position:absolute;font-size:.72rem;color:var(--muted)}
+.quad .ax.fl{top:-20px;left:2px}.quad .ax.br{top:-20px;right:2px}
+.quad .ax.f{left:-2px;top:50%;transform:translateY(-50%)}.quad .ax.k{right:-2px;top:50%;transform:translateY(-50%)}
+.quad .ax.b{bottom:-22px;left:50%;transform:translateX(-50%)}
+
+/* lists */
+.list .item{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px dashed var(--line)}
+.list .item:last-child{border-bottom:0}
+.list .item .b{font-family:"Charis SIL","Doulos SIL","Segoe UI",serif;font-size:1.25rem;min-width:52px;color:var(--brand-2);font-weight:700;direction:ltr;text-align:center}
+.list .item .m{flex:1;min-width:0}
+.list .item .m b{display:block}
+.list .item .m span{font-size:.86rem;color:var(--muted)}
+
+/* detail sheet */
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(16,26,34,.45);display:none;align-items:flex-end}
+.sheet.on{display:flex}
+.sheet .inner{background:var(--card);width:100%;max-height:86vh;overflow:auto;border-radius:22px 22px 0 0;
+  padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-width:820px;margin:0 auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(30px);opacity:.6}to{transform:none;opacity:1}}
+.sheet .grab{width:44px;height:5px;background:#d8d2c6;border-radius:4px;margin:0 auto 12px}
+.sheet h3{display:flex;align-items:center;gap:10px}
+.sheet h3 .ipa{font-size:1.7rem;color:var(--brand-2)}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:.9rem;margin:8px 0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;font-weight:600}
+
+/* quiz */
+.qwrap{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:15px;box-shadow:var(--shadow)}
+.qmeta{display:flex;justify-content:space-between;font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.bar{height:7px;background:#eee7da;border-radius:5px;overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;background:var(--brand);width:0;transition:width .25s}
+.qbig{font-size:1.12rem;font-weight:700;margin:0 0 12px;text-align:center}
+.opts{display:grid;gap:9px}
+.opt{
+  font-family:inherit;font-size:1.05rem;padding:13px 14px;border-radius:14px;border:1.5px solid var(--line);
+  background:#fff;cursor:pointer;min-height:52px;text-align:center;color:var(--ink);
+}
+.opt:active{transform:scale(.99)}
+.opt.correct{background:#e8f7ee;border-color:#15803d;color:#14532d;font-weight:700}
+.opt.wrong{background:#fdeaea;border-color:#b91c1c;color:#7f1d1d}
+.opt:disabled{cursor:default}
+.fb{margin-top:12px;font-size:.92rem;min-height:1.4em}
+.fb.ok{color:var(--ok);font-weight:700}
+.fb.no{color:var(--bad);font-weight:700}
+.score{display:flex;gap:12px;justify-content:center;text-align:center;margin:10px 0}
+.score div{flex:1;background:#f7f5ef;border-radius:14px;padding:9px 6px}
+.score b{display:block;font-size:1.35rem;color:var(--brand-2)}
+.score span{font-size:.76rem;color:var(--muted)}
+
+/* bottom nav */
+nav.bottom{
+  position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(255,255,255,.97);
+  border-top:1px solid var(--line);display:flex;justify-content:space-around;
+  padding:6px 4px calc(6px + env(safe-area-inset-bottom));backdrop-filter:blur(8px);
+}
+nav.bottom button{
+  flex:1;background:none;border:0;font-family:inherit;font-size:.68rem;color:var(--muted);
+  padding:5px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:48px;
+}
+nav.bottom button .i{font-size:1.15rem;line-height:1}
+nav.bottom button.on{color:var(--brand-2);font-weight:700}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:80;background:#182430;color:#fff;
+  padding:10px 16px;border-radius:12px;font-size:.86rem;opacity:0;pointer-events:none;transition:opacity .2s;
+  max-width:88%;text-align:center;
+}
+.toast.on{opacity:.96}
+
+/* misc */
+.stress{font-weight:800;color:var(--accent)}
+.syl{display:inline-block;margin:0 1px}
+.ar{direction:rtl}
+.mono{font-family:"Charis SIL","Doulos SIL","Segoe UI",serif;direction:ltr;display:inline-block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:360px){.tiles{grid-template-columns:1fr}.grid2{grid-template-columns:1fr}}
+table.mini{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
+table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:right;vertical-align:top}
+table.mini th{background:#faf8f3;font-size:.8rem;color:var(--muted);font-weight:600}
+table.mini td.ltr{direction:ltr;text-align:left;font-family:"Charis SIL","Doulos SIL","Segoe UI",serif}
+
+/* phonics grid */
+.abcgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.abcbtn{
+  background:#faf8f3;border:1.5px solid var(--line);border-radius:14px;padding:9px 4px;cursor:pointer;
+  font-family:inherit;color:var(--ink);display:flex;flex-direction:column;align-items:center;gap:1px;min-height:74px;
+}
+.abcbtn b{direction:ltr;font-size:1.2rem;letter-spacing:.03em;line-height:1.3}
+.abcbtn .ipa{font-size:.9rem;color:var(--brand-2)}
+.abcbtn i{font-style:normal;font-size:.68rem;color:var(--muted);direction:ltr}
+.abcbtn:active{background:#eef6f4;border-color:var(--brand)}
+@media (max-width:360px){.abcgrid{grid-template-columns:repeat(3,1fr)}}
+.typebox{
+  width:100%;font-family:inherit;font-size:1.1rem;padding:12px;border-radius:14px;
+  border:1.5px solid var(--line);text-align:center;direction:ltr;
+}
+.typebox:focus{outline:2px solid var(--brand);border-color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="row">
+    <button class="hbtn" id="backBtn" style="display:none" onclick="go('home')">→ الرئيسية</button>
+    <div class="ttl">
+      <h1>أصوات الإنجليزي</h1>
+      <div class="sub">فونكس وصوتيات · بالصوت والتدريب</div>
+    </div>
+    <button class="hbtn" id="slowBtn" aria-pressed="false" title="صوت بطيء">بطيء</button>
+    <button class="hbtn" id="voiceBtn" title="اختبار الصوت">صوت</button>
+  </div>
+</header>
+
+<div id="voiceNote" class="warn" style="display:none;margin:12px 14px 0"></div>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section class="view on" id="view-home">
+  <div class="card">
+    <h2 style="margin-bottom:6px">أهلاً بيك 👋</h2>
+    <p class="lead" style="margin-bottom:0">التطبيق ده بيعلمك تنطق الإنجليزي صح. فيه حاجتين:</p>
+    <ul style="margin-top:8px">
+      <li><b>الفونكس:</b> الحروف وإيه الصوت اللي بتعمله، والقراءة.</li>
+      <li><b>الصوتيات:</b> الأصوات نفسها، وإزاي تطلعها من بُقك.</li>
+    </ul>
+    <p class="lead" style="margin:0">كل حاجة بتضغط عليها بتتكلم. اضغط واسمعلها.</p>
+  </div>
+
+  <h3 style="margin:16px 4px 8px">أولاً: الفونكس — نقرأ ونكتب</h3>
+  <div class="tiles">
+    <button class="tile" onclick="go('abc')"><span class="em">🔠</span><b>حروف الهجاء</b><span>26 حرف: اسمه وصوته</span></button>
+    <button class="tile" onclick="go('digraph')"><span class="em">🧩</span><b>حروف مع بعض</b><span>sh · ch · th · ng و bl · st</span></button>
+    <button class="tile" onclick="go('cvc')"><span class="em">📖</span><b>نقرأ كلمات</b><span>cat · cake · تمرين قراءة</span></button>
+    <button class="tile" onclick="go('order')"><span class="em">🪜</span><b>ترتيب المنهج</b><span>T I S A N P H D R E ...</span></button>
+  </div>
+
+  <h3 style="margin:18px 4px 8px">ثانياً: الصوتيات — ننطق بدقة</h3>
+  <div class="tiles">
+    <button class="tile" onclick="go('cons')"><span class="em">🔤</span><b>الأصوات الساكنة</b><span>24 صوت وجدول يضغط</span></button>
+    <button class="tile" onclick="go('vow')"><span class="em">🎵</span><b>الحركات</b><span>12 حركة + 8 مزدوجة</span></button>
+    <button class="tile" onclick="go('pairs')"><span class="em">🔁</span><b>أزواج متشابهة</b><span>p / b · f / v</span></button>
+    <button class="tile" onclick="go('length')"><span class="em">📏</span><b>قصير وطويل</b><span>ship / sheep</span></button>
+    <button class="tile" onclick="go('stress')"><span class="em">🎯</span><b>النبر</b><span>REcord / reCORD</span></button>
+    <button class="tile" onclick="go('conn')"><span class="em">🔗</span><b>كلام سريع</b><span>الكلمات بتتلزق</span></button>
+    <button class="tile" onclick="go('inton')"><span class="em">📈</span><b>النغمة</b><span>سؤال ولا كلام عادي</span></button>
+    <button class="tile" onclick="go('errors')"><span class="em">🩺</span><b>أخطاء العربي</b><span>وإزاي تصلحها</span></button>
+  </div>
+
+  <button class="tile wide" onclick="go('quiz')" style="width:100%;margin-top:4px">
+    <span class="em">🎧</span>
+    <b>يلا نتدرب</b>
+    <span style="margin-inline-start:auto;color:var(--brand-2);font-weight:700">ابدأ ←</span>
+  </button>
+
+  <div class="card tight" style="margin-top:13px">
+    <div class="lead" style="font-size:.85rem">
+      الصوت بيطلع من صوت الجهاز. لو مش سامع إنجليزي، هتلاقي رسالة فوق بتقولك تعمل إيه.
+      التطبيق بيفتح من غير نت بعد أول مرة، ومش محتاج تسجيل دخول.
+    </div>
+  </div>
+</section>
+
+<!-- ============ ABC ============ -->
+<section class="view" id="view-abc">
+  <div class="card">
+    <h2>حروف الهجاء — 26 حرف</h2>
+    <p class="lead">كل حرف ليه <b>اسم</b> (بنقوله وإحنا بنقرا الحروف) وليه <b>صوت</b> (بنقوله وإحنا بنقرا الكلام).</p>
+    <p class="lead" style="margin:0">مثال: حرف <span class="en">b</span> اسمه <span class="en">bee</span>، وصوته <span class="ipa">/b/</span> زي أول <span class="en">ball</span>. اضغط على أي حرف تسمع الاتنين.</p>
+  </div>
+  <div class="card tight">
+    <div class="btnrow" style="margin:0 0 10px">
+      <button class="btn sm ghost" onclick="sayAlphabet()">▶ اسمع الحروف كلها</button>
+      <button class="btn sm ghost" onclick="sayAlphabetSounds()">▶ اسمع الأصوات كلها</button>
+    </div>
+    <div class="abcgrid" id="abcGrid"></div>
+  </div>
+  <div class="card">
+    <h3>حاجات مهمة في الحروف</h3>
+    <ul>
+      <li>الحرف الواحد ممكن يكون ليه أكتر من صوت: <span class="en">c</span> في <span class="en">cat</span> صوتها <span class="ipa">/k/</span>، وفي <span class="en">city</span> صوتها <span class="ipa">/s/</span>.</li>
+      <li>الحرف <span class="en">y</span> ساعات بيبقى صوت حركة: <span class="en">happy</span> آخره صوت <span class="ipa">/i/</span>.</li>
+      <li>في الإنجليزي 44 صوت، ومفيش غير 26 حرف. عشان كده الحروف بتتجمع مع بعض عشان تعمل صوت واحد.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ DIGRAPHS ============ -->
+<section class="view" id="view-digraph">
+  <div class="card">
+    <h2>حروف مع بعض = صوت واحد</h2>
+    <p class="lead">ساعات حرفين بيقفوا جنب بعض وبيعملوا صوت واحد جديد. اسمهم <b>digraph</b>. الأصوات دي مهمة جداً في القراءة.</p>
+  </div>
+  <div class="card list" id="digraphList"></div>
+
+  <div class="card">
+    <h2>حرفين وكل واحد ليه صوته (Blends)</h2>
+    <p class="lead">هنا الحرفين بيتقالوا الاتنين ورا بعض بسرعة، مش صوت واحد. زي <span class="en">st</span> في <span class="en">star</span>.</p>
+  </div>
+  <div class="card list" id="blendList"></div>
+</section>
+
+<!-- ============ CVC ============ -->
+<section class="view" id="view-cvc">
+  <div class="card">
+    <h2>نقرأ كلمات قصيرة</h2>
+    <p class="lead">الكلمة القصيرة زي <span class="en">cat</span> فيها 3 أصوات: <span class="ipa">/k/</span> + <span class="ipa">/æ/</span> + <span class="ipa">/t/</span>. الحركة في النص قصيرة.</p>
+    <p class="lead" style="margin:0">امسك الكلمة صوت صوت: <b>c-a-t</b> ← <b>cat</b>. اضغط على أي كلمة تسمعها.</p>
+  </div>
+  <div id="cvcList"></div>
+
+  <div class="card">
+    <h2>الحركة الطويلة و e في الآخر</h2>
+    <p class="lead">لو زوّدت <span class="en">e</span> في آخر الكلمة، الحركة بتطول وبتقول اسمها: <span class="en">kit</span> ← <span class="en">kite</span>، <span class="en">mad</span> ← <span class="en">made</span>.</p>
+    <p class="lead" style="margin:0">الـ <span class="en">e</span> الأخيرة مش بتتنطق، بس بتخلي الحركة اللي قبلها طويلة.</p>
+  </div>
+  <div class="card list" id="magicList"></div>
+
+  <div class="card">
+    <h2>تمرين قراءة</h2>
+    <p class="lead">اقرا الجملة. اضغط على أي كلمة تسمعها لوحدها، وبعدين اسمع الجملة كلها.</p>
+    <div id="readingList"></div>
+  </div>
+</section>
+
+<!-- ============ ORDER ============ -->
+<section class="view" id="view-order">
+  <div class="card">
+    <h2>ترتيب الحروف في المنهج</h2>
+    <p class="lead">الحروف مش بتتاخد A B C بالترتيب. بتتاخد بالترتيب ده، عشان تقدر تقرا كلمات من أول أسبوع:</p>
+    <p class="mono" style="font-size:1.2rem;font-weight:700;letter-spacing:.06em;color:var(--brand-2);margin:6px 0 10px">T I S A N P H D R E C K M G O F B L U J</p>
+    <p class="lead" style="margin:0">اضغط على أي حرف تشوف صوته وكلماته.</p>
+  </div>
+  <div class="card list" id="orderList"></div>
+</section>
+
+<!-- ============ CONSONANTS ============ -->
+<section class="view" id="view-cons">
+  <div class="card">
+    <h2>الأصوات الساكنة — 24</h2>
+    <p class="lead">الإنجليزي فيه 24 صوت ساكن. اضغط على أي خانة تسمع الصوت وتشوف إزاي بتعمله.</p>
+    <div class="legend">
+      <span><i style="background:#fff"></i>مهموس: مفيش اهتزاز في الرقبة</span>
+      <span><i style="background:#eef6f4"></i>مجهور: فيه اهتزاز</span>
+    </div>
+  </div>
+  <div class="tablewrap"><table class="ctab" id="consTable"></table></div>
+  <p class="lead" style="font-size:.82rem;margin:8px 4px 16px">اسحب الجدول بالعرض لو الشاشة صغيرة.</p>
+
+  <h2 style="margin:6px 4px 10px">كل صوت لوحده</h2>
+  <div class="card list" id="consList"></div>
+</section>
+
+<!-- ============ VOWELS ============ -->
+<section class="view" id="view-vow">
+  <div class="card">
+    <h2>الحركات — 20</h2>
+    <p class="lead">12 حركة لوحدها (قصيرة وطويلة) و8 حركات مزدوجة بتتحرك من صوت لصوت.</p>
+    <p class="lead" style="margin:0">الحركة بتتغير بحركة اللسان: فوق ولا تحت، قدام ولا ورا، وبشكل الشفتين، وبالطول.</p>
+    <div class="legend" style="margin-top:10px">
+      <span><i style="background:#fff"></i>قصيرة</span>
+      <span><i style="background:#0e7c6b"></i>طويلة</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>خريطة الحركات</h3>
+    <div class="quad" id="quad">
+      <div class="shape"></div>
+      <div class="ax fl">قدّام ←</div>
+      <div class="ax br">→ ورا</div>
+      <div class="ax f">فوق</div>
+      <div class="ax b">تحت</div>
+    </div>
+    <p class="lead" style="font-size:.82rem;margin:8px 2px 0">تخيل فمك من الجنب. فوق = اللسان عالي، تحت = اللسان واطي. اضغط على أي دايرة تسمعها.</p>
+  </div>
+
+  <h3 style="margin:4px 4px 8px">الحركات المفردة</h3>
+  <div class="card list" id="vowList"></div>
+
+  <h3 style="margin:18px 4px 8px">الحركات المزدوجة</h3>
+  <div class="card list" id="diphList"></div>
+</section>
+
+<!-- ============ PAIRS ============ -->
+<section class="view" id="view-pairs">
+  <div class="card">
+    <h2>صوتين زي بعض ومش زي بعض</h2>
+    <p class="lead">حطّ إيدك على رقبتك وقول <span class="ipa">/z/</span> وبعدين <span class="ipa">/s/</span>. هتحس باهتزاز في الأول ومفيش في التاني.</p>
+    <p class="lead" style="margin:0">الاهتزاز ده اسمه <b>مجهور</b>. من غيره اسمه <b>مهموس</b>.</p>
+  </div>
+  <div class="card"><div id="vpList" class="list"></div></div>
+
+  <div class="card">
+    <h2>الأزواج اللي بيلخبطها العربي</h2>
+    <p class="lead">دي أصوات مش موجودة في العربي، فبنبدّلها بأقرب صوت عربي. اضغط واسمع الفرق.</p>
+  </div>
+  <div class="card"><div id="confList"></div></div>
+</section>
+
+<!-- ============ LENGTH ============ -->
+<section class="view" id="view-length">
+  <div class="card">
+    <h2>الطول بيغير المعنى</h2>
+    <p class="lead"><span class="en">ship</span> سفينة، و<span class="en">sheep</span> خروف. الفرق مش في الطول بس، كمان في شكل الصوت.</p>
+    <div class="warn"><b>خد بالك:</b> الحركة الطويلة بتتسحب فعلاً (حوالي الضعف)، والقصيرة بتبقى سريعة وقصيرة. في العربي بنمدّ الحركة على طول، وعشان كده <span class="en">ship</span> بتطلع <span class="en">sheep</span>.</div>
+  </div>
+  <div class="card">
+    <h3>ship / sheep</h3>
+    <p class="lead">القصيرة اللسان أقل ارتفاع والابتسامة أقل. الطويلة اللسان عالي والابتسامة أوسع.</p>
+    <div class="words" data-pair="ɪ/iː"></div>
+    <div class="btnrow"><button class="btn sm ghost" onclick="playPairSet('ɪ/iː')">▶ اسمعهم ورا بعض</button></div>
+  </div>
+  <div class="card">
+    <h3>full / fool</h3>
+    <p class="lead">القصيرة الشفايف مستديرة بس مرتخية. الطويلة الشفايف مضمومة ومقدّمة.</p>
+    <div class="words" data-pair="ʊ/uː"></div>
+    <div class="btnrow"><button class="btn sm ghost" onclick="playPairSet('ʊ/uː')">▶ اسمعهم ورا بعض</button></div>
+  </div>
+  <div class="card">
+    <h3>bed / bad</h3>
+    <p class="lead">دي مش طويلة وقصيرة، دي حركتين مختلفتين. العربي مش بيفرّق بينهم، فبيقع في النص.</p>
+    <div class="words" data-pair="e/æ"></div>
+    <div class="btnrow"><button class="btn sm ghost" onclick="playPairSet('e/æ')">▶ اسمعهم ورا بعض</button></div>
+  </div>
+  <div class="card">
+    <h3>cot / caught</h3>
+    <p class="lead">القصيرة مفتوحة وسريعة. الطويلة مدورة ومسحوبة.</p>
+    <div class="words" data-pair="ɒ/ɔː"></div>
+    <div class="btnrow"><button class="btn sm ghost" onclick="playPairSet('ɒ/ɔː')">▶ اسمعهم ورا بعض</button></div>
+  </div>
+  <div class="card">
+    <h3>يلا نتدرب</h3>
+    <div class="btnrow"><button class="btn primary" onclick="startQuiz('pairs')">▶ تمرين المتوازنات</button></div>
+  </div>
+</section>
+
+<!-- ============ STRESS ============ -->
+<section class="view" id="view-stress">
+  <div class="card">
+    <h2>النبر: الصوت القوي</h2>
+    <p class="lead">في كل كلمة إنجليزية مقطع واحد بيتقال أقوى وأعلى وأطول شوية. المقطع ده اسمه <b>المقطع القوي</b>.</p>
+    <p class="lead" style="margin:0">في القاموس بيتعلم كده: <span class="mono">ˈ</span> قبل المقطع. مثال: <span class="mono">/ˈrekɔːd/</span>.</p>
+    <div class="warn"><b>ليه مهم؟</b> العربي بينطق كل المقاطع بنفس القوة، فالإنجليزي بيلاقي صعوبة يفهم. النبر الغلط بيغيّر الكلمة حتى لو الأصوات صح.</div>
+  </div>
+  <div class="card">
+    <h3>كلمة واحدة، معنيين</h3>
+    <p class="lead">الاسم النبر على أول مقطع، والفعل على تاني مقطع.</p>
+    <div id="stressPairs"></div>
+    <div class="words" style="margin-top:10px">
+      <button class="word" onclick="say('I need to record the lesson')">I need to re<span class="stress">cord</span> the lesson</button>
+      <button class="word" onclick="say('This is my record')">This is my <span class="stress">re</span>cord</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>قواعد بسيطة للآخر</h3>
+    <table class="mini">
+      <tr><th>آخر الكلمة</th><th>النبر فين</th><th>مثال</th></tr>
+      <tr><td class="ltr">-tion · -sion · -ic</td><td>قبل الآخر</td><td class="ltr">infor<u>ma</u>tion</td></tr>
+      <tr><td class="ltr">-ity · -ify · -logy</td><td>قبل الآخر</td><td class="ltr">a<u>bil</u>ity</td></tr>
+      <tr><td class="ltr">-ee · -eer · -ese</td><td>على الآخر نفسه</td><td class="ltr">employ<u>ee</u></td></tr>
+      <tr><td class="ltr">-ous · -ful · -ness · -ment</td><td>ما بيتحركش</td><td class="ltr"><u>dan</u>ger → <u>dan</u>gerous</td></tr>
+    </table>
+  </div>
+  <div class="card">
+    <h3>نبر الجملة</h3>
+    <p class="lead">الكلمات المهمة بتاخد نبر. الكلمات الصغيرة بتتقال بسرعة وبصوت واطي.</p>
+    <div class="words">
+      <button class="word" onclick="say('I want to go to the market tomorrow')">I <span class="stress">want</span> to <span class="stress">go</span> to the <span class="stress">market</span> <span class="stress">tomorrow</span></button>
+    </div>
+    <p class="lead">والنبر بيتحرك على حسب قصدك:</p>
+    <div class="words">
+      <button class="word" onclick="say('I said the blue pen, not the red one')"><span class="stress">I</span> said the blue pen (مش حد تاني)</button>
+      <button class="word" onclick="say('I said the blue pen, not the red one')">I said the <span class="stress">blue</span> pen (مش الأحمر)</button>
+    </div>
+  </div>
+  <div class="card">
+    <h3>كلمات صغيرة بتتغير</h3>
+    <p class="lead">الكلمات دي بتتكتب بشكل وبتتقال بشكل تاني في الكلام العادي:</p>
+    <table class="mini" id="weakTable"></table>
+  </div>
+</section>
+
+<!-- ============ CONNECTED ============ -->
+<section class="view" id="view-conn">
+  <div class="card">
+    <h2>الكلام السريع</h2>
+    <p class="lead">الإنجليزي مش بينطق كلمة كلمة. الكلمات بتتلزق في بعض، وأصوات بتختفي، وأصوات بتتغير.</p>
+    <p class="lead" style="margin:0">عشان كده بتسمع جملة وتحس إنها كلمة واحدة طويلة.</p>
+  </div>
+  <div id="connList"></div>
+</section>
+
+<!-- ============ INTONATION ============ -->
+<section class="view" id="view-inton">
+  <div class="card">
+    <h2>النغمة</h2>
+    <p class="lead">الصوت بيعلى وبيوطى في الجملة. النغمة بتقول: ده سؤال ولا خبر، خلصت ولا لسه، متأكد ولا مش متأكد.</p>
+    <div class="hint">الصوت هنا من الجهاز، فالنغمة تقريبية. اتبع السهم والشرح.</div>
+  </div>
+  <div id="intonList"></div>
+</section>
+
+<!-- ============ ERRORS ============ -->
+<section class="view" id="view-errors">
+  <div class="card">
+    <h2>أخطاء العربي وإزاي تصلحها</h2>
+    <p class="lead">دي مش غلطة منك. دي أصوات مش موجودة في العربي، فبتتحول لوحدها لأقرب صوت عربي. كل واحدة هنا معاها السبب والعلاج والتدريب.</p>
+  </div>
+  <div id="errList"></div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section class="view" id="view-quiz">
+  <div class="card">
+    <h2>التدريب</h2>
+    <p class="lead">اختار تمرين. كل تمرين 8 أسئلة، وفي الآخر نتيجتك وتقدر تعيده.</p>
+    <div class="btnrow" style="flex-direction:column">
+      <button class="btn primary" style="width:100%" onclick="startQuiz('listen')">🎧 اسمع واختار الكلمة</button>
+      <button class="btn" style="width:100%" onclick="startQuiz('initial')">🔠 أنهي كلمة بتبدأ بالصوت ده؟</button>
+      <button class="btn" style="width:100%" onclick="startQuiz('pairs')">🔁 متوازنات (ship / sheep)</button>
+      <button class="btn" style="width:100%" onclick="startQuiz('ipa')">🔤 الكلمة ← رمزها الصوتي</button>
+      <button class="btn" style="width:100%" onclick="startQuiz('type')">⌨️ اسمع واكتب الكلمة</button>
+    </div>
+  </div>
+  <div id="quizBox"></div>
+</section>
+
+</main>
+
+<nav class="bottom" id="nav">
+  <button data-v="home" class="on" onclick="go('home')"><span class="i">🏠</span>الرئيسية</button>
+  <button data-v="abc" onclick="go('abc')"><span class="i">🔠</span>الحروف</button>
+  <button data-v="cons" onclick="go('cons')"><span class="i">🔤</span>الأصوات</button>
+  <button data-v="cvc" onclick="go('cvc')"><span class="i">📖</span>نقرأ</button>
+  <button data-v="quiz" onclick="go('quiz')"><span class="i">🎧</span>تدريب</button>
+</nav>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()">
+  <div class="inner" id="sheetInner"><div class="grab"></div><div id="sheetBody"></div></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+/* ================= DATA ================= */
+
+/* --- 26 letters: name, sound, examples --- */
+const ABC = [
+ {l:"a", name:"ay", ipa:"/eɪ/", snd:"/æ/", ex:["apple","ant","cat"], note:"صوتها القصير زي أول apple."},
+ {l:"b", name:"bee", ipa:"/biː/", snd:"/b/", ex:["ball","bed","big"]},
+ {l:"c", name:"see", ipa:"/siː/", snd:"/k/", ex:["cat","cup","cake"], note:"قبل e أو i أو y بتطلع /s/ زي city."},
+ {l:"d", name:"dee", ipa:"/diː/", snd:"/d/", ex:["dog","door","red"]},
+ {l:"e", name:"ee", ipa:"/iː/", snd:"/e/", ex:["egg","pen","bed"], note:"في آخر الكلمة ساعات مش بتتنطق زي cake."},
+ {l:"f", name:"ef", ipa:"/ef/", snd:"/f/", ex:["fish","fan","leaf"]},
+ {l:"g", name:"gee", ipa:"/dʒiː/", snd:"/g/", ex:["go","girl","bag"]},
+ {l:"h", name:"aitch", ipa:"/eɪtʃ/", snd:"/h/", ex:["hat","hand","hello"]},
+ {l:"i", name:"eye", ipa:"/aɪ/", snd:"/ɪ/", ex:["sit","pig","six"], note:"اسمها /aɪ/ لكن صوتها في الكلمة /ɪ/."},
+ {l:"j", name:"jay", ipa:"/dʒeɪ/", snd:"/dʒ/", ex:["jam","jump","juice"]},
+ {l:"k", name:"kay", ipa:"/keɪ/", snd:"/k/", ex:["kite","key","milk"]},
+ {l:"l", name:"el", ipa:"/el/", snd:"/l/", ex:["leg","lion","ball"]},
+ {l:"m", name:"em", ipa:"/em/", snd:"/m/", ex:["man","moon","come"]},
+ {l:"n", name:"en", ipa:"/en/", snd:"/n/", ex:["nose","nine","sun"]},
+ {l:"o", name:"oh", ipa:"/əʊ/", snd:"/ɒ/", ex:["orange","dog","box"], note:"اسمها /əʊ/ وصوتها في الكلمة /ɒ/."},
+ {l:"p", name:"pee", ipa:"/piː/", snd:"/p/", ex:["pen","pig","map"]},
+ {l:"q", name:"cue", ipa:"/kjuː/", snd:"/kw/", ex:["queen","quick","question"], note:"تقريباً دايماً بعدها u."},
+ {l:"r", name:"ar", ipa:"/ɑː/", snd:"/r/", ex:["red","rabbit","car"]},
+ {l:"s", name:"ess", ipa:"/es/", snd:"/s/", ex:["sun","six","bus"], note:"ساعات بتطلع /z/ زي is."},
+ {l:"t", name:"tee", ipa:"/tiː/", snd:"/t/", ex:["ten","tiger","cat"]},
+ {l:"u", name:"you", ipa:"/juː/", snd:"/ʌ/", ex:["umbrella","sun","cup"], note:"اسمها /juː/ وصوتها /ʌ/."},
+ {l:"v", name:"vee", ipa:"/viː/", snd:"/v/", ex:["van","seven","love"]},
+ {l:"w", name:"double-u", ipa:"/ˈdʌbəljuː/", snd:"/w/", ex:["water","window","we"]},
+ {l:"x", name:"ex", ipa:"/eks/", snd:"/ks/", ex:["box","six","fox"]},
+ {l:"y", name:"why", ipa:"/waɪ/", snd:"/j/", ex:["yellow","yes","you"], note:"في آخر الكلمة بتطلع حركة زي happy."},
+ {l:"z", name:"zed", ipa:"/zed/", snd:"/z/", ex:["zoo","zebra","buzz"], note:"في أمريكا بينطقوها /ziː/."}
+];
+
+/* --- digraphs --- */
+const DIGRAPHS = [
+ {g:"sh", ipa:"/ʃ/", ex:["ship","shop","fish"], how:"زي «ش» بالعربي بالظبط."},
+ {g:"ch", ipa:"/tʃ/", ex:["chair","cheese","teacher"], how:"زي «تش» مع بعض في كلمة واحدة."},
+ {g:"th", ipa:"/θ/", ex:["think","three","bath"], how:"طرف اللسان بين السنان اللي فوق واللي تحت، وطلع هوا. مش س ومش ت."},
+ {g:"th", ipa:"/ð/", ex:["this","mother","they"], how:"نفس وضع اللسان، بس زوّد صوت من الرقبة."},
+ {g:"ng", ipa:"/ŋ/", ex:["sing","long","morning"], how:"آخر الصوت من الأنف، ومفيش g في الآخر."},
+ {g:"ck", ipa:"/k/", ex:["duck","black","sock"], how:"صوت /k/ وبس. بتيجي بعد حركة قصيرة."},
+ {g:"ph", ipa:"/f/", ex:["phone","photo","elephant"], how:"زي f بالظبط."},
+ {g:"wh", ipa:"/w/", ex:["what","when","white"], how:"زي w. (في كلمات زي who بتطلع /h/)."}
+];
+
+/* --- blends --- */
+const BLENDS = [
+ {g:"bl", ex:["black","blue","table"]},
+ {g:"br", ex:["bread","brother","brown"]},
+ {g:"cl", ex:["clock","clean","class"]},
+ {g:"cr", ex:["cry","cream","cross"]},
+ {g:"st", ex:["star","stop","fast"]},
+ {g:"sp", ex:["spoon","spell","desk"]},
+ {g:"tr", ex:["tree","train","street"]},
+ {g:"dr", ex:["drum","draw","dream"]},
+ {g:"fl", ex:["flag","flower","fly"]},
+ {g:"gr", ex:["green","grass","grow"]},
+ {g:"pl", ex:["plane","play","apple"]},
+ {g:"sl", ex:["sleep","slow","slide"]},
+ {g:"sm", ex:["smile","small","smell"]},
+ {g:"sn", ex:["snake","snow","snack"]},
+ {g:"sw", ex:["swim","sweet","swing"]}
+];
+
+/* --- CVC short vowel families --- */
+const CVC = [
+ {v:"a", ipa:"/æ/", words:["cat","bat","map","hat","bag","man"]},
+ {v:"e", ipa:"/e/", words:["bed","pen","red","ten","hen","leg"]},
+ {v:"i", ipa:"/ɪ/", words:["sit","pig","six","lip","pin","big"]},
+ {v:"o", ipa:"/ɒ/", words:["dog","box","hot","pot","mop","fox"]},
+ {v:"u", ipa:"/ʌ/", words:["sun","cup","bus","run","mud","cut"]}
+];
+
+/* --- magic e --- */
+const MAGIC = [
+ {pat:"a_e", ipa:"/eɪ/", words:["cake","name","game","plane","late"]},
+ {pat:"i_e", ipa:"/aɪ/", words:["bike","kite","time","five","nine"]},
+ {pat:"o_e", ipa:"/əʊ/", words:["home","nose","rope","bone","hope"]},
+ {pat:"u_e", ipa:"/juː/", words:["cube","tube","mute","huge"]},
+ {pat:"e_e", ipa:"/iː/", words:["these","theme","Chinese"]}
+];
+
+/* --- reading practice --- */
+const READING = [
+ "The cat sat on the mat.",
+ "My dad has a big red bag.",
+ "She can read a good book.",
+ "We play with the dog in the park.",
+ "This shop sells fresh fish and chips.",
+ "I like cake with tea at home."
+];
+
+/* --- phonics order --- */
+const ORDER = [
+ {l:"T", snd:"/t/", ex:["tap","ten","sit"]},
+ {l:"I", snd:"/ɪ/", ex:["in","sit","pig"]},
+ {l:"S", snd:"/s/", ex:["sun","sat","bus"]},
+ {l:"A", snd:"/æ/", ex:["ant","cat","map"]},
+ {l:"N", snd:"/n/", ex:["net","sun","nine"]},
+ {l:"P", snd:"/p/", ex:["pan","pig","top"]},
+ {l:"H", snd:"/h/", ex:["hat","hen","hot"]},
+ {l:"D", snd:"/d/", ex:["dog","dad","bed"]},
+ {l:"R", snd:"/r/", ex:["rat","red","car"]},
+ {l:"E", snd:"/e/", ex:["egg","pen","ten"]},
+ {l:"C", snd:"/k/", ex:["cat","cup","can"]},
+ {l:"K", snd:"/k/", ex:["kit","key","book"]},
+ {l:"M", snd:"/m/", ex:["man","map","mum"]},
+ {l:"G", snd:"/g/", ex:["gap","go","bag"]},
+ {l:"O", snd:"/ɒ/", ex:["on","dog","box"]},
+ {l:"F", snd:"/f/", ex:["fan","fish","if"]},
+ {l:"B", snd:"/b/", ex:["bat","bed","cab"]},
+ {l:"L", snd:"/l/", ex:["leg","lip","bell"]},
+ {l:"U", snd:"/ʌ/", ex:["up","sun","cup"]},
+ {l:"J", snd:"/dʒ/", ex:["jam","jet","jog"]}
+];
+
+/* --- 24 consonants --- */
+const CONS = [
+ {s:"p", ipa:"/p/", vd:0, place:"شفوي", manner:"انفجاري", ex:["pen","apple","map"],
+  how:"اقفل شفتيك، واحبس الهوا لحظة، وبعدين افتحهم بسرعة ومعاهم نفس قوي.", tip:"زي «ب» بالعربي بس من غير صوت في الرقبة."},
+ {s:"b", ipa:"/b/", vd:1, place:"شفوي", manner:"انفجاري", ex:["boy","rabbit","job"],
+  how:"نفس /p/ بالظبط، بس الحبال الصوتية بتتهز."},
+ {s:"t", ipa:"/t/", vd:0, place:"لثوي", manner:"انفجاري", ex:["ten","water","cat"],
+  how:"طرف اللسان على اللثة ورا السنان العليا، واحبس الهوا وبعدين افتح بسرعة."},
+ {s:"d", ipa:"/d/", vd:1, place:"لثوي", manner:"انفجاري", ex:["dog","ladder","red"],
+  how:"نفس /t/ بس مع اهتزاز في الرقبة."},
+ {s:"k", ipa:"/k/", vd:0, place:"طبقي", manner:"انفجاري", ex:["cat","key","book"],
+  how:"مؤخرة اللسان على سقف الحلق، واحبس الهوا وبعدين سيبها."},
+ {s:"g", ipa:"/g/", vd:1, place:"طبقي", manner:"انفجاري", ex:["go","bigger","bag"],
+  how:"نفس /k/ بس مع اهتزاز. (زي الجيم المصرية في «جميل»)."},
+ {s:"tʃ", ipa:"/tʃ/", vd:0, place:"لثوي-غاري", manner:"مزدوج", ex:["chair","teacher","watch"],
+  how:"ابدأ بـ /t/ وكمّل بـ /ʃ/ بسرعة، فيطلعوا صوت واحد.", tip:"زي «تش»."},
+ {s:"dʒ", ipa:"/dʒ/", vd:1, place:"لثوي-غاري", manner:"مزدوج", ex:["job","bridge","age"],
+  how:"ابدأ بـ /d/ وكمّل بـ /ʒ/.", tip:"زي «ج» المصرية."},
+ {s:"f", ipa:"/f/", vd:0, place:"شفوي-أسناني", manner:"احتكاكي", ex:["fish","coffee","laugh"],
+  how:"السنان العليا على الشفة السفلى، وطلع الهوا بينهم.", tip:"زي «ف» بالعربي."},
+ {s:"v", ipa:"/v/", vd:1, place:"شفوي-أسناني", manner:"احتكاكي", ex:["van","seven","love"],
+  how:"نفس /f/ بس مع اهتزاز في الرقبة.", tip:"مش «ف»! ده الفرق بين very و ferry."},
+ {s:"θ", ipa:"/θ/", vd:0, place:"أسناني", manner:"احتكاكي", ex:["think","three","bath"],
+  how:"طرف اللسان بين السنان، وطلع الهوا بين اللسان والسنان.", tip:"مش «س» ومش «ت»."},
+ {s:"ð", ipa:"/ð/", vd:1, place:"أسناني", manner:"احتكاكي", ex:["this","mother","breathe"],
+  how:"نفس /θ/ بس مع صوت في الرقبة.", tip:"مش «ز» ومش «د»."},
+ {s:"s", ipa:"/s/", vd:0, place:"لثوي", manner:"احتكاكي", ex:["sun","sister","bus"],
+  how:"اللسان قريب من اللثة، والهوا بيعدي زي الصفير."},
+ {s:"z", ipa:"/z/", vd:1, place:"لثوي", manner:"احتكاكي", ex:["zoo","easy","nose"],
+  how:"نفس /s/ بس مع اهتزاز، زي صوت النحلة zzz."},
+ {s:"ʃ", ipa:"/ʃ/", vd:0, place:"لثوي-غاري", manner:"احتكاكي", ex:["she","station","fish"],
+  how:"زي «ش» بالعربي."},
+ {s:"ʒ", ipa:"/ʒ/", vd:1, place:"لثوي-غاري", manner:"احتكاكي", ex:["measure","vision","beige"],
+  how:"زي /ʃ/ بس مع اهتزاز. زي الجيم الشامية في «جميل»."},
+ {s:"h", ipa:"/h/", vd:0, place:"حلقي", manner:"احتكاكي", ex:["hat","behind","hello"],
+  how:"نفس «هـ» بالعربي، هوا بسيط من غير احتكاك قوي."},
+ {s:"m", ipa:"/m/", vd:1, place:"شفوي", manner:"أنفي", ex:["man","summer","come"],
+  how:"شفتيك مقفولين، والصوت بيطلع من الأنف."},
+ {s:"n", ipa:"/n/", vd:1, place:"لثوي", manner:"أنفي", ex:["nose","dinner","sun"],
+  how:"اللسان على اللثة، والصوت من الأنف.", tip:"زي «ن» بالعربي."},
+ {s:"ŋ", ipa:"/ŋ/", vd:1, place:"طبقي", manner:"أنفي", ex:["sing","singer","long"],
+  how:"مؤخرة اللسان على سقف الحلق، والصوت من الأنف. مفيش /g/ في الآخر.", tip:"زي «ن» في «بنج» من غير ج."},
+ {s:"l", ipa:"/l/", vd:1, place:"لثوي", manner:"جانبي", ex:["leg","yellow","full"],
+  how:"طرف اللسان على اللثة، والهوا بيعدي من جنب اللسان.", tip:"في آخر الكلمة بيبقى أغمق: full."},
+ {s:"r", ipa:"/r/", vd:1, place:"لثوي-غاري", manner:"شبه ساكن", ex:["red","sorry","car"],
+  how:"اللسان بيقرب من سقف الحلق من غير ما يلمسه، والشفايف مستديرة شوية.", tip:"مش «ر» مشددة زي العربي."},
+ {s:"w", ipa:"/w/", vd:1, place:"شفوي-طبقي", manner:"شبه ساكن", ex:["we","away","queen"],
+  how:"شفايفك مدورة وقدام زي ما بتستعد تقول «و»."},
+ {s:"j", ipa:"/j/", vd:1, place:"غاري", manner:"شبه ساكن", ex:["yes","music","few"],
+  how:"زي «ي» بالعربي."}
+];
+
+/* --- 12 monophthongs --- */
+const VOW = [
+ {s:"ɪ", ipa:"/ɪ/", long:0, lex:"ship", ex:["sit","ship","busy"], h:"عالية", b:"قدّام", lips:"مبتسمة شوية", len:"قصيرة",
+  how:"اللسان عالي وقدام، بس مش مشدود. قصيرة وسريعة.", x:20, y:26},
+ {s:"iː", ipa:"/iː/", long:1, lex:"sheep", ex:["see","tea","key"], h:"عالية", b:"قدّام", lips:"مبتسمة", len:"طويلة",
+  how:"زي /ɪ/ بس اللسان أعلى وأشد، والصوت أطول. اسمها «إي» مسحوبة.", x:10, y:14},
+ {s:"e", ipa:"/e/", long:0, lex:"bed", ex:["bed","head","said"], h:"متوسطة", b:"قدّام", lips:"مرتخية", len:"قصيرة",
+  how:"زي «إ» قصيرة. اللسان في النص.", x:22, y:44},
+ {s:"æ", ipa:"/æ/", long:0, lex:"cat", ex:["cat","hand","bad"], h:"منخفضة", b:"قدّام", lips:"مفتوحة", len:"قصيرة",
+  how:"افتح فمك زي ما هتقول «آ» لكن اللسان قدام. بين «إ» و«آ».", x:24, y:68},
+ {s:"ʌ", ipa:"/ʌ/", long:0, lex:"cup", ex:["cup","love","money"], h:"متوسطة", b:"وسط", lips:"مرتخية", len:"قصيرة",
+  how:"صوت قصير في وسط الفم، زي «أ» قصيرة جداً.", x:46, y:58},
+ {s:"ɑː", ipa:"/ɑː/", long:1, lex:"car", ex:["car","father","calm"], h:"منخفضة", b:"ورا", lips:"مفتوحة", len:"طويلة",
+  how:"افتح فمك زي «آ» بالعربي، واللسان ورا وواطي. مسحوبة.", x:56, y:84},
+ {s:"ɒ", ipa:"/ɒ/", long:0, lex:"hot", ex:["hot","dog","watch"], h:"منخفضة", b:"ورا", lips:"مدورة شوية", len:"قصيرة",
+  how:"«أو» قصيرة ومفتوحة، الشفايف مدورة شوية.", x:76, y:72},
+ {s:"ɔː", ipa:"/ɔː/", long:1, lex:"four", ex:["four","door","talk"], h:"متوسطة", b:"ورا", lips:"مدورة", len:"طويلة",
+  how:"زي «أو» مسحوبة والشفايف مدورة.", x:80, y:52},
+ {s:"ʊ", ipa:"/ʊ/", long:0, lex:"book", ex:["book","put","good"], h:"عالية", b:"ورا", lips:"مدورة مرتخية", len:"قصيرة",
+  how:"«أو» قصيرة جداً ومرتخية.", x:74, y:22},
+ {s:"uː", ipa:"/uː/", long:1, lex:"food", ex:["food","blue","two"], h:"عالية", b:"ورا", lips:"مدورة بقوة", len:"طويلة",
+  how:"زي «او» بالعربي، الشفايف مضمومة ومقدّمة، ومسحوبة.", x:90, y:14},
+ {s:"ɜː", ipa:"/ɜː/", long:1, lex:"bird", ex:["bird","girl","work"], h:"متوسطة", b:"وسط", lips:"مرتخية", len:"طويلة",
+  how:"صوت في وسط الفم مسحوب، زي «إر» من غير الراء. اللسان مرتخي.", x:44, y:30},
+ {s:"ə", ipa:"/ə/", long:0, lex:"about", ex:["about","teacher","banana"], h:"متوسطة", b:"وسط", lips:"مرتخية", len:"قصيرة",
+  how:"أضعف صوت في الإنجليزي. زي «أ» سريعة جداً. بيطلع في المقاطع الضعيفة.", x:54, y:48}
+];
+
+/* --- 8 diphthongs --- */
+const DIPH = [
+ {s:"eɪ", ipa:"/eɪ/", lex:"day", ex:["day","name","face"], how:"من /e/ إلى /ɪ/: «إي» — ابدأ بـ «إ» وكمّل بـ «ي».", x1:20, y1:38, x2:18, y2:22},
+ {s:"aɪ", ipa:"/aɪ/", lex:"my", ex:["my","time","five"], how:"من /a/ إلى /ɪ/: «آي» زي «أي» في العربي.", x1:24, y1:80, x2:18, y2:22},
+ {s:"ɔɪ", ipa:"/ɔɪ/", lex:"boy", ex:["boy","coin","choice"], how:"من /ɔː/ إلى /ɪ/: «أوي».", x1:78, y1:55, x2:18, y2:22},
+ {s:"aʊ", ipa:"/aʊ/", lex:"now", ex:["now","house","mouth"], how:"من /a/ إلى /ʊ/: «آو» زي «أو» في العربي.", x1:24, y1:80, x2:72, y2:22},
+ {s:"əʊ", ipa:"/əʊ/", lex:"go", ex:["go","home","nose"], how:"من /ə/ إلى /ʊ/: «أوو» — زي اسم حرف o.", x1:50, y1:45, x2:72, y2:22},
+ {s:"ɪə", ipa:"/ɪə/", lex:"here", ex:["here","near","idea"], how:"من /ɪ/ إلى /ə/: «إيَه» — صوت «إيه» بيخلص في «أ».", x1:18, y1:22, x2:50, y2:45},
+ {s:"eə", ipa:"/eə/", lex:"hair", ex:["hair","care","where"], how:"من /e/ إلى /ə/: «إيَه» مفتوحة، زي «إير» من غير راء.", x1:20, y1:38, x2:50, y2:45},
+ {s:"ʊə", ipa:"/ʊə/", lex:"tour", ex:["tour","pure","cure"], how:"من /ʊ/ إلى /ə/. كتير من الإنجليز بينطقوها /ɔː/ دلوقتي.", x1:72, y1:22, x2:50, y2:45}
+];
+
+/* --- voiced / voiceless pairs --- */
+const VPAIRS = [
+ {a:"/p/", b:"/b/", ex:[["pen","ben"],["pack","back"],["cap","cab"]]},
+ {a:"/t/", b:"/d/", ex:[["ten","den"],["town","down"],["seat","seed"]]},
+ {a:"/k/", b:"/g/", ex:[["coat","goat"],["pick","pig"],["back","bag"]]},
+ {a:"/f/", b:"/v/", ex:[["fan","van"],["ferry","very"],["leaf","leave"]]},
+ {a:"/θ/", b:"/ð/", ex:[["thigh","thy"],["wreath","wreathe"],["teeth","teethe"]]},
+ {a:"/s/", b:"/z/", ex:[["sip","zip"],["bus","buzz"],["price","prize"]]},
+ {a:"/ʃ/", b:"/ʒ/", ex:[["confucian","confusion"],["pressure","pleasure"]]},
+ {a:"/tʃ/", b:"/dʒ/", ex:[["chunk","junk"],["cheap","jeep"],["larch","large"]]}
+];
+
+/* --- confusions for Arabic speakers --- */
+const CONF = [
+ {a:"/p/", b:"/b/", ar:"«ب» بس", why:"العربي مفيهوش /p/، فبنسمعها ونقولها «ب».", tip:"حط ورقة قدام بُقك: /p/ بتخليها تتحرك، /b/ لأ.",
+  pairs:[["pen","ben"],["pack","back"],["pin","bin"],["cap","cab"]]},
+ {a:"/v/", b:"/f/", ar:"«ف» بس", why:"العربي مفيهوش /v/، فبنقول very زي ferry.", tip:"حط إيدك على رقبتك: /v/ بتتهز، /f/ لأ.",
+  pairs:[["very","ferry"],["van","fan"],["vine","fine"],["save","safe"]]},
+ {a:"/θ/", b:"/s/", ar:"«س» أو «ت»", why:"مفيش صوت بين السنان في العربي.", tip:"طلّع طرف لسانك شوية بين سنانك. لو مش شايف لسانك، يبقى غلط.",
+  pairs:[["think","sink"],["three","tree"],["mouth","mouse"],["thick","sick"]]},
+ {a:"/ð/", b:"/z/", ar:"«ز» أو «د»", why:"نفس السبب: الصوت الأسناني مش موجود.", tip:"نفس وضع /θ/ بس زوّد صوت. this مش «زيس».",
+  pairs:[["they","day"],["then","den"],["breathe","breed"]]},
+ {a:"/ŋ/", b:"/n/", ar:"«ن» + «ج»", why:"بنقول sing كأنها sing-g.", tip:"آخر الصوت من الأنف، واللسان ورا خالص. اسدّ مناخيرك وقول sing: لازم تحس باهتزاز.",
+  pairs:[["sing","sin"],["thing","thin"],["long","lawn"],["wing","win"]]},
+ {a:"/tʃ/", b:"/ʃ/", ar:"«ش»", why:"بنقول chair زي share.", tip:"ابدأ بـ «ت» صغيرة وبعدها «ش»: ت-ش-ير.",
+  pairs:[["chair","share"],["chip","ship"],["watch","wash"],["catch","cash"]]},
+ {a:"/dʒ/", b:"/ʒ/", ar:"«ج»", why:"الجيم المصرية /g/ أو الشامية /ʒ/ بتاخد مكان /dʒ/.", tip:"ابدأ بـ «د» صغيرة وبعدها «ج»: د-ج-وب.",
+  pairs:[["joke","yolk"],["jam","yam"],["jeep","cheap"]]},
+ {a:"/ɪ/", b:"/iː/", ar:"«إي» واحدة", why:"العربي عنده حركة واحدة، فبتطلع طويلة على طول.", tip:"القصيرة سريعة ومشدودة أقل: sit مش seat.",
+  pairs:[["sit","seat"],["ship","sheep"],["fill","feel"],["live","leave"]]}
+];
+
+/* --- minimal pairs for practice --- */
+const MINPAIRS = {
+ "ɪ/iː":[["ship","sheep"],["bit","beat"],["live","leave"],["fill","feel"],["sit","seat"],["chip","cheap"],["slip","sleep"],["hit","heat"]],
+ "ʊ/uː":[["full","fool"],["pull","pool"],["look","Luke"],["stood","stewed"]],
+ "e/æ":[["bed","bad"],["pen","pan"],["men","man"],["said","sad"],["head","had"],["left","laughed"]],
+ "ɒ/ɔː":[["cot","caught"],["cod","cord"],["spot","sport"],["not","naught"]]
+};
+
+/* --- stress pairs --- */
+const STRESS = [
+ {n:"record", nipa:"/ˈrekɔːd/", vipa:"/rɪˈkɔːd/", nm:"تسجيل / رقم قياسي", vm:"يسجّل"},
+ {n:"present", nipa:"/ˈpreznt/", vipa:"/prɪˈzent/", nm:"هدية / الحاضر", vm:"يقدّم"},
+ {n:"object", nipa:"/ˈɒbdʒɪkt/", vipa:"/əbˈdʒekt/", nm:"شيء", vm:"يعترض"},
+ {n:"increase", nipa:"/ˈɪŋkriːs/", vipa:"/ɪnˈkriːs/", nm:"زيادة", vm:"يزيد"},
+ {n:"permit", nipa:"/ˈpɜːmɪt/", vipa:"/pəˈmɪt/", nm:"تصريح", vm:"يسمح"},
+ {n:"export", nipa:"/ˈekspɔːt/", vipa:"/ɪkˈspɔːt/", nm:"تصدير", vm:"يصدّر"},
+ {n:"contract", nipa:"/ˈkɒntrækt/", vipa:"/kənˈtrækt/", nm:"عقد", vm:"ينكمش"},
+ {n:"progress", nipa:"/ˈprəʊgres/", vipa:"/prəˈgres/", nm:"تقدّم", vm:"يتقدّم"}
+];
+
+/* --- weak forms --- */
+const WEAK = [
+ ["and","/ænd/","/ən/","fish and chips"],
+ ["of","/ɒv/","/əv/","a cup of tea"],
+ ["to","/tuː/","/tə/","go to school"],
+ ["a","/eɪ/","/ə/","a book"],
+ ["the","/ðiː/","/ðə/","the man (وقبل حركة: /ðiː/) "],
+ ["can","/kæn/","/kən/","I can swim"],
+ ["was","/wɒz/","/wəz/","he was late"],
+ ["for","/fɔː/","/fə/","this is for you"],
+ ["from","/frɒm/","/frəm/","I am from Egypt"],
+ ["some","/sʌm/","/səm/","some water"],
+ ["him","/hɪm/","/ɪm/","tell him"],
+ ["her","/hɜː/","/ə/","give her the book"]
+];
+
+/* --- connected speech --- */
+const CONN = [
+ {t:"الوصل (Linking)", ex:"an apple → a-napple", ar:"الكلمة اللي بتخلص بصوت ساكن بتلزق في الكلمة اللي بعدها لو بدأت بحركة.",
+  items:[["an apple","a-napple"],["turn it off","tur-ni-toff"],["this is it","thi-si-zit"]]},
+ {t:"الراء الواصلة (Linking r)", ex:"car alarm → ca-r-alarm", ar:"في البريطاني الراء في آخر الكلمة مش بتتنطق، لكن لو الكلمة اللي بعدها بدأت بحركة بترجع تتنطق.",
+  items:[["car alarm","ca-r-alarm"],["far away","fa-r-away"],["here it is","hee-ri-tiz"]]},
+ {t:"حروف بتركب من غير ما توجد (Intrusive)", ex:"go on → go-w-on", ar:"ساعات بيطلع صوت /w/ أو /j/ أو /r/ بين حركتين عشان الكلام يمشي بسلاسة.",
+  items:[["go on","go-w-on"],["I agree","I-j-agree"],["law and order","law-r-and-order"]]},
+ {t:"الاختفاء (Elision)", ex:"next door → nex door", ar:"صوت بيختفي خالص عشان النطق يبقى أسهل، خصوصاً /t/ و/d/ في وسط كتلة حروف.",
+  items:[["next door","nex door"],["asked","askt"],["friendship","fren-ship"]]},
+ {t:"الإبدال (Assimilation)", ex:"ten bikes → tem bikes", ar:"صوت بيتغير ليشبه الصوت اللي بعده.",
+  items:[["ten bikes","tem bikes"],["good boy","goob boy"],["this shop","thish shop"],["handbag","hambag"]]},
+ {t:"الاندماج (Coalescence)", ex:"did you → did-ju", ar:"صوتين بيتحدوا في صوت واحد جديد.",
+  items:[["did you","didʒu"],["miss you","mɪʃu"],["won't you","wəʊntʃu"]]}
+];
+
+/* --- intonation --- */
+const INTON = [
+ {t:"نازلة ↘", when:"خبر، سؤال بـ wh، أمر", ex:"I live in Egypt.", ar:"الصوت بينزل في الآخر. معناها: خلصت كلامي، وده رأيي النهائي.",
+  items:["I live in Egypt.","What is your name?","Close the door."]},
+ {t:"صاعدة ↗", when:"سؤال بـ yes/no، قائمة لسه مكملة، مش متأكد", ex:"Are you ready?", ar:"الصوت بيعلى في الآخر. معناها: محتاج إجابة، أو لسه في كلام.",
+  items:["Are you ready?","Do you like tea?","One, two, three…"]},
+ {t:"نازلة-صاعدة ↘↗", when:"استدراك، أدب، مش متأكد", ex:"I think so…", ar:"بتنزل وبعدين تعلى شوية. معناها: عندي تحفظ، أو مش متأكد تماماً.",
+  items:["I think so…","Well, maybe.","It's not bad."]},
+ {t:"صاعدة-نازلة ↗↘", when:"تعجب أو موافقة قوية", ex:"Really!", ar:"بتعلى بقوة وبعدين تنزل. معناها: مفاجأة أو إعجاب.",
+  items:["Really!","That's wonderful!","How nice!"]}
+];
+
+/* --- Arabic speaker errors --- */
+const ERRS = [
+ {t:"«ب» مكان /p/", ex:"pen → ben", why:"العربي مفيهوش /p/.",
+  fix:"حط ورقة قدام بُقك. /p/ بتخليها تتحرك، /b/ لأ. ابدأ بكلمة واحدة: pen, pen, pen.",
+  drill:["pen","pack","pin","cap","happy","open"]},
+ {t:"«ف» مكان /v/", ex:"very → ferry", why:"العربي مفيهوش /v/.",
+  fix:"حط إيدك على رقبتك وقول fffff بعدين vvvvv. الاهتزاز هو الفرق. بعدين: very, van, love.",
+  drill:["very","van","vine","love","seven","save"]},
+ {t:"«س» أو «ت» مكان /θ/", ex:"think → sink", why:"مفيش صوت بين السنان في العربي.",
+  fix:"طلّع طرف لسانك بين سنانك وطلع هوا. لو حد شاف لسانك، يبقى صح. جرّب: think, three, bath.",
+  drill:["think","three","bath","mouth","thank","thick"]},
+ {t:"«ز» أو «د» مكان /ð/", ex:"this → zis", why:"نفس سبب /θ/.",
+  fix:"نفس وضع /θ/ بس زوّد صوت من الرقبة: this, mother, they.",
+  drill:["this","that","mother","brother","they","breathe"]},
+ {t:"زيادة حركة في كتلة الحروف", ex:"spring → sibring", why:"العربي مش بيحب يبدأ بكلمتين ساكنين، فبيحشر حركة بينهم.",
+  fix:"ابدأ بالساكن الأول لوحده: ssss… بعدين pppp… بعدين ring. بعدين زقّهم مع بعض: spring.",
+  drill:["spring","street","school","small","stop","sport"]},
+ {t:"«ن» مكان /ŋ/", ex:"sing → sin", why:"العربي بيفضّل «ن».",
+  fix:"قول sing وانت بتسد مناخيرك: لازم تحس باهتزاز. اللسان ورا خالص ومش بيلامس اللثة.",
+  drill:["sing","long","thing","morning","going","young"]},
+ {t:"«ش» مكان /tʃ/", ex:"chair → share", why:"«تش» مش صوت أصلي في اللهجة.",
+  fix:"ابدأ بـ t وبعدها sh بسرعة: t-sh-air. حط إيدك قدام بُقك: /tʃ/ فيها دفعة هوا.",
+  drill:["chair","cheap","watch","teacher","catch","much"]},
+ {t:"مدّ الحركة القصيرة", ex:"sit → seat", why:"العربي بيمدّ الحركة، والإنجليزي بيفرّق بالطول.",
+  fix:"القصيرة سريعة جداً، زي ما بتقطع الكلمة. قول sit, sit, sit بسرعة. بعدين seat مسحوبة.",
+  drill:["sit","ship","bit","full","pull","live"]},
+ {t:"النبر على كل المقاطع", ex:"TEACH-er بكل قوة", why:"العربي بينطق كل مقطع بقوة متساوية.",
+  fix:"اضرب بإيدك على الترابيزة على المقطع القوي بس. كلمة teacher: ضربة واحدة على TEA، والباقي خفيف.",
+  drill:["teacher","banana","computer","important","together","hotel"]},
+ {t:"«ج» مصرية مكان /dʒ/", ex:"job → gob", why:"الجيم المصرية /g/ مش /dʒ/.",
+  fix:"ابدأ بـ d صغيرة وبعدها ʒ: d-ʒ-ob. جرّب: job, jam, bridge.",
+  drill:["job","jam","bridge","age","juice","judge"]}
+];
+</script>
+<script>
+/* ================= AUDIO ================= */
+const TTS = {
+  voice:null, slow:false, tried:false,
+  pick(){
+    let vs=[]; try{ vs=speechSynthesis.getVoices()||[]; }catch(e){}
+    const en=vs.filter(v=>/^en/i.test(v.lang||""));
+    this.voice = en.find(v=>/en[-_]GB/i.test(v.lang)) || en.find(v=>/en[-_]US/i.test(v.lang)) || en[0] || null;
+    if(this.voice){ document.getElementById("voiceNote").style.display="none"; }
+    return this.voice;
+  },
+  note(){
+    const n=document.getElementById("voiceNote");
+    n.style.display="block";
+    n.innerHTML="<b>مفيش صوت إنجليزي على الجهاز.</b> من إعدادات الصوت في الموبايل أو الكمبيوتر، نزّل صوت إنجليزي (English / United Kingdom) من قسم «النطق النصي» أو «Text to speech»، وبعدين افتح التطبيق تاني. الكتابة والتدريبات شغالة عادي من غير صوت.";
+  },
+  speak(text,rate,onend){
+    if(!("speechSynthesis" in window)){ this.note(); if(onend)onend(); return; }
+    if(!this.voice) this.pick();
+    if(!this.voice && !this.tried){ this.tried=true; setTimeout(()=>{ if(!this.voice){ this.pick(); if(!this.voice) this.note(); } },600); }
+    try{
+      speechSynthesis.cancel();
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang = this.voice? this.voice.lang : "en-GB";
+      if(this.voice) u.voice=this.voice;
+      u.rate = rate || (this.slow?0.55:0.95);
+      u.pitch=1;
+      if(onend) u.onend=()=>onend();
+      speechSynthesis.speak(u);
+    }catch(e){ this.note(); if(onend)onend(); }
+  }
+};
+function say(t){ TTS.speak(t); }
+function saySeq(list){
+  let i=0;
+  const step=()=>{ if(i>=list.length) return; const w=list[i++]; TTS.speak(w,null,()=>setTimeout(step,420)); };
+  step();
+}
+
+/* ================= NAV ================= */
+function go(v){
+  document.querySelectorAll(".view").forEach(s=>s.classList.remove("on"));
+  const el=document.getElementById("view-"+v);
+  if(el) el.classList.add("on");
+  document.querySelectorAll("nav.bottom button").forEach(b=>b.classList.toggle("on", b.dataset.v===v));
+  document.getElementById("backBtn").style.display = (v==="home")?"none":"inline-flex";
+  window.scrollTo({top:0,behavior:"instant"});
+  if(v==="quiz" && !Q.mode) {}
+}
+
+/* ================= HELPERS ================= */
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const rnd=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function toast(m){ const t=document.getElementById("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(t._t); t._t=setTimeout(()=>t.classList.remove("on"),1800); }
+
+/* ================= SHEET ================= */
+function openSheet(html){
+  document.getElementById("sheetBody").innerHTML=html;
+  document.getElementById("sheet").classList.add("on");
+}
+function closeSheet(){ document.getElementById("sheet").classList.remove("on"); }
+
+/* ================= ABC ================= */
+function renderABC(){
+  document.getElementById("abcGrid").innerHTML = ABC.map(a=>
+    `<button class="abcbtn" onclick="openLetter('${a.l}')">
+       <b>${a.l.toUpperCase()} ${a.l}</b>
+       <span class="ipa">${a.snd}</span>
+       <i>${a.name}</i>
+     </button>`).join("");
+}
+function openLetter(l){
+  const a=ABC.find(x=>x.l===l); if(!a) return;
+  openSheet(`
+    <h3><span class="ipa">${a.snd}</span> حرف ${a.l.toUpperCase()}${a.l}</h3>
+    <dl class="facts">
+      <dt>اسم الحرف</dt><dd><span class="en">${a.name}</span> <span class="ipa">${a.ipa}</span></dd>
+      <dt>صوته في الكلمة</dt><dd><span class="ipa">${a.snd}</span></dd>
+    </dl>
+    ${a.note?`<p class="lead">${a.note}</p>`:""}
+    <div class="words">${a.ex.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+    <div class="btnrow">
+      <button class="btn sm ghost" onclick="say('${a.name}')">اسم الحرف</button>
+      <button class="btn sm ghost" onclick="say('${a.ex[0]}')">صوت الحرف</button>
+      <button class="btn sm" onclick="closeSheet()">قفل</button>
+    </div>`);
+}
+function sayAlphabet(){ saySeq(ABC.map(a=>a.name)); }
+function sayAlphabetSounds(){ saySeq(ABC.map(a=>a.ex[0])); }
+
+/* ================= DIGRAPHS / BLENDS ================= */
+function renderDigraphs(){
+  document.getElementById("digraphList").innerHTML = DIGRAPHS.map(d=>`
+    <div class="item">
+      <div class="b">${d.g}</div>
+      <div class="m">
+        <b><span class="ipa">${d.ipa}</span></b>
+        <span>${d.how}</span>
+        <div class="words">${d.ex.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("blendList").innerHTML = BLENDS.map(d=>`
+    <div class="item">
+      <div class="b">${d.g}</div>
+      <div class="m">
+        <div class="words">${d.ex.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+      </div>
+    </div>`).join("");
+}
+
+/* ================= CVC / MAGIC E / READING ================= */
+function renderCVC(){
+  document.getElementById("cvcList").innerHTML = CVC.map(g=>`
+    <div class="card">
+      <h3>حرف <span class="en">${g.v}</span> — صوته <span class="ipa">${g.ipa}</span></h3>
+      <div class="words">${g.words.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+    </div>`).join("");
+
+  document.getElementById("magicList").innerHTML = MAGIC.map(g=>`
+    <div class="item">
+      <div class="b">${g.pat}</div>
+      <div class="m">
+        <b><span class="ipa">${g.ipa}</span></b>
+        <div class="words">${g.words.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("readingList").innerHTML = READING.map((s,i)=>{
+    const words=s.replace(/[.]/g,"").split(" ");
+    return `<div class="card tight">
+      <div class="words">${words.map(w=>`<button class="word" onclick="say('${w}')">${w}</button>`).join("")}</div>
+      <div class="btnrow" style="margin:8px 0 0"><button class="btn sm ghost" onclick="say('${s}')">▶ اسمع الجملة</button></div>
+    </div>`;
+  }).join("");
+}
+
+/* ================= PHONICS ORDER ================= */
+function renderOrder(){
+  document.getElementById("orderList").innerHTML = ORDER.map((o,i)=>`
+    <div class="item" onclick="openOrder(${i})" style="cursor:pointer">
+      <div class="b">${o.l}${o.l.toLowerCase()}</div>
+      <div class="m">
+        <b>الحرف ${i+1} في الترتيب · <span class="ipa">${o.snd}</span></b>
+        <span>${o.ex.join(" · ")}</span>
+      </div>
+    </div>`).join("");
+}
+function openOrder(i){
+  const o=ORDER[i];
+  openSheet(`
+    <h3>الحرف ${o.l}${o.l.toLowerCase()} <span class="ipa">${o.snd}</span></h3>
+    <p class="lead">ده الحرف رقم ${i+1} في ترتيب المنهج.</p>
+    <div class="words">${o.ex.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+    <div class="btnrow"><button class="btn sm" onclick="closeSheet()">قفل</button></div>`);
+}
+
+/* ================= CONSONANTS ================= */
+const PLACES=["شفوي","شفوي-أسناني","أسناني","لثوي","لثوي-غاري","غاري","طبقي","حلقي"];
+const CROWS=[["انفجاري",0,"انفجاري مهموس"],["انفجاري",1,"انفجاري مجهور"],["مزدوج",0,"مزدوج مهموس"],["مزدوج",1,"مزدوج مجهور"],
+             ["احتكاكي",0,"احتكاكي مهموس"],["احتكاكي",1,"احتكاكي مجهور"],["أنفي",null,"أنفي"],["شبه ساكن",null,"شبه ساكن"],["جانبي",null,"جانبي"]];
+function consAt(place,manner,vd){
+  return CONS.filter(c=>{
+    const p=(c.place==="شفوي-طبقي"?"شفوي":c.place);
+    if(p!==place||c.manner!==manner) return false;
+    if(vd===null) return true;
+    return c.vd===vd;
+  });
+}
+function renderCons(){
+  let h=`<thead><tr><th></th>${PLACES.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`;
+  CROWS.forEach(([manner,vd,label])=>{
+    h+=`<tr><th>${label}</th>`;
+    PLACES.forEach(place=>{
+      const list=consAt(place,manner,vd);
+      h+=`<td>${list.map(c=>`<button class="cell ${c.vd?"vd":""}" onclick="openCons('${c.s}')">${c.s}<small>${c.ex[0]}</small></button>`).join("")}</td>`;
+    });
+    h+=`</tr>`;
+  });
+  h+=`</tbody>`;
+  document.getElementById("consTable").innerHTML=h;
+
+  document.getElementById("consList").innerHTML = CONS.map(c=>`
+    <div class="item" onclick="openCons('${c.s}')" style="cursor:pointer">
+      <div class="b">${c.s}</div>
+      <div class="m">
+        <b>${c.place} · ${c.manner} · ${c.vd?"مجهور":"مهموس"}</b>
+        <span>${c.ex.join(" · ")}</span>
+      </div>
+    </div>`).join("");
+}
+function openCons(s){
+  const c=CONS.find(x=>x.s===s); if(!c) return;
+  openSheet(`
+    <h3><span class="ipa">${c.ipa}</span> صوت واحد من 24</h3>
+    <dl class="facts">
+      <dt>نوعه</dt><dd>${c.manner}</dd>
+      <dt>مكانه</dt><dd>${c.place}</dd>
+      <dt>الصوت</dt><dd>${c.vd?"مجهور (فيه اهتزاز)":"مهموس (مفيش اهتزاز)"}</dd>
+    </dl>
+    <p><b>إزاي تعمله:</b> ${c.how}</p>
+    ${c.tip?`<div class="hint"><b>خد بالك:</b> ${c.tip}</div>`:""}
+    <div class="words">${c.ex.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+    <div class="btnrow">
+      <button class="btn sm ghost" onclick="saySeq(['${c.ex[0]}','${c.ex[1]}','${c.ex[2]}'])">▶ اسمع الثلاثة</button>
+      <button class="btn sm" onclick="closeSheet()">قفل</button>
+    </div>`);
+}
+
+/* ================= VOWELS ================= */
+function renderVow(){
+  const q=document.getElementById("quad");
+  VOW.forEach(v=>{
+    const b=document.createElement("button");
+    b.className="vbtn"+(v.long?" lng":"");
+    b.style.left=v.x+"%"; b.style.top=v.y+"%";
+    b.innerHTML=v.s;
+    b.title=v.lex;
+    b.onclick=()=>openVow(v.s);
+    q.appendChild(b);
+  });
+
+  document.getElementById("vowList").innerHTML = VOW.map(v=>`
+    <div class="item" onclick="openVow('${v.s}')" style="cursor:pointer">
+      <div class="b">${v.s}</div>
+      <div class="m">
+        <b>${v.long?"طويلة":"قصيرة"} · ${v.len} · ${v.h} · ${v.b}</b>
+        <span>${v.ex.join(" · ")}</span>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("diphList").innerHTML = DIPH.map(v=>`
+    <div class="item" onclick="openDiph('${v.s}')" style="cursor:pointer">
+      <div class="b">${v.s}</div>
+      <div class="m">
+        <b>حركة مزدوجة</b>
+        <span>${v.ex.join(" · ")}</span>
+      </div>
+    </div>`).join("");
+}
+function openVow(s){
+  const v=VOW.find(x=>x.s===s); if(!v) return;
+  openSheet(`
+    <h3><span class="ipa">${v.ipa}</span> ${v.long?"حركة طويلة":"حركة قصيرة"}</h3>
+    <dl class="facts">
+      <dt>اللسان</dt><dd>${v.h} · ${v.b}</dd>
+      <dt>الشفايف</dt><dd>${v.lips}</dd>
+      <dt>الطول</dt><dd>${v.len}</dd>
+    </dl>
+    <p><b>إزاي تعملها:</b> ${v.how}</p>
+    <div class="words">${v.ex.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+    <div class="btnrow"><button class="btn sm" onclick="closeSheet()">قفل</button></div>`);
+}
+function openDiph(s){
+  const v=DIPH.find(x=>x.s===s); if(!v) return;
+  openSheet(`
+    <h3><span class="ipa">${v.ipa}</span> حركة مزدوجة</h3>
+    <p>${v.how}</p>
+    <div class="words">${v.ex.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+    <div class="btnrow"><button class="btn sm" onclick="closeSheet()">قفل</button></div>`);
+}
+
+/* ================= PAIRS ================= */
+function renderPairs(){
+  document.getElementById("vpList").innerHTML = VPAIRS.map(p=>`
+    <div class="item">
+      <div class="b">${p.a}<br>${p.b}</div>
+      <div class="m">
+        <b>مهموس ↔ مجهور</b>
+        <div class="words">${p.ex.map(([x,y])=>`<button class="word" onclick="saySeq(['${x}','${y}'])">${x} / ${y}</button>`).join("")}</div>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("confList").innerHTML = CONF.map(c=>`
+    <div class="card">
+      <h3><span class="ipa">${c.a}</span> و <span class="ipa">${c.b}</span> — ${c.ar}</h3>
+      <p class="lead">${c.why}</p>
+      <div class="hint"><b>العلاج:</b> ${c.tip}</div>
+      <div class="words">${c.pairs.map(([x,y])=>`<button class="word" onclick="saySeq(['${x}','${y}'])">${x} / ${y}</button>`).join("")}</div>
+    </div>`).join("");
+}
+
+/* ================= LENGTH ================= */
+function renderLength(){
+  document.querySelectorAll("[data-pair]").forEach(box=>{
+    const set=MINPAIRS[box.dataset.pair]||[];
+    box.innerHTML=set.map(([a,b])=>`<button class="word" onclick="saySeq(['${a}','${b}'])">${a} / ${b}</button>`).join("");
+  });
+}
+function playPairSet(k){ const set=MINPAIRS[k]||[]; saySeq(set.slice(0,3).flat()); }
+
+/* ================= STRESS ================= */
+function renderStress(){
+  document.getElementById("stressPairs").innerHTML = STRESS.map(s=>`
+    <div class="item">
+      <div class="b">${s.n}</div>
+      <div class="m">
+        <b>اسم: <span class="mono">${s.nipa}</span> — ${s.nm}</b>
+        <b>فعل: <span class="mono">${s.vipa}</span> — ${s.vm}</b>
+        <div class="words">
+          <button class="word" onclick="say('${s.n}')">${s.n} <span class="sp">اسم</span></button>
+          <button class="word" onclick="say('${s.n}')">${s.n} <span class="sp">فعل</span></button>
+        </div>
+      </div>
+    </div>`).join("");
+
+  document.getElementById("weakTable").innerHTML =
+    `<tr><th>الكلمة</th><th>لما تكون لوحدها</th><th>في الكلام</th><th>مثال</th></tr>`+
+    WEAK.map(w=>`<tr><td class="ltr">${w[0]}</td><td class="ltr">${w[1]}</td><td class="ltr">${w[2]}</td><td class="ltr">${w[3]}</td></tr>`).join("");
+}
+
+/* ================= CONNECTED / INTONATION / ERRORS ================= */
+function renderConn(){
+  document.getElementById("connList").innerHTML = CONN.map(c=>`
+    <div class="card">
+      <h3>${c.t}</h3>
+      <p class="lead">${c.ar}</p>
+      <div class="words">${c.items.map(([a,b])=>`<button class="word" onclick="say('${a}')">${a} <span class="sp">← ${b}</span></button>`).join("")}</div>
+    </div>`).join("");
+}
+function renderInton(){
+  document.getElementById("intonList").innerHTML = INTON.map(i=>`
+    <div class="card">
+      <h3>${i.t}</h3>
+      <p class="lead"><b>امتى:</b> ${i.when}</p>
+      <p class="lead">${i.ar}</p>
+      <div class="words">${i.items.map(s=>`<button class="word" onclick="say('${s}')">${s}<span class="sp">🔊</span></button>`).join("")}</div>
+    </div>`).join("");
+}
+function renderErrors(){
+  document.getElementById("errList").innerHTML = ERRS.map(e=>`
+    <div class="card">
+      <h3>${e.t}</h3>
+      <p class="lead"><b>مثال:</b> <span class="en">${e.ex}</span></p>
+      <p class="lead"><b>ليه:</b> ${e.why}</p>
+      <div class="hint"><b>العلاج:</b> ${e.fix}</div>
+      <div class="words">${e.drill.map(w=>`<button class="word" onclick="say('${w}')">${w}<span class="sp">🔊</span></button>`).join("")}</div>
+      <div class="btnrow"><button class="btn sm ghost" onclick="saySeq(${JSON.stringify(e.drill)})">▶ اسمعهم كلهم</button></div>
+    </div>`).join("");
+}
+
+/* ================= QUIZ ================= */
+const WORDIPA={
+ ship:"/ʃɪp/",sheep:"/ʃiːp/",cat:"/kæt/",dog:"/dɒg/",pen:"/pen/",book:"/bʊk/",fish:"/fɪʃ/",chair:"/tʃeə/",
+ this:"/ðɪs/",think:"/θɪŋk/",sing:"/sɪŋ/",yes:"/jes/",we:"/wiː/",go:"/gəʊ/",boy:"/bɔɪ/",house:"/haʊs/",
+ my:"/maɪ/",cup:"/kʌp/",bird:"/bɜːd/",car:"/kɑː/",hot:"/hɒt/",four:"/fɔː/",food:"/fuːd/",bed:"/bed/",
+ hand:"/hænd/",love:"/lʌv/",key:"/kiː/",tea:"/tiː/",nose:"/nəʊz/",zoo:"/zuː/",van:"/væn/",fan:"/fæn/",
+ jam:"/dʒæm/",leg:"/leg/",man:"/mæn/",sun:"/sʌn/",six:"/sɪks/",box:"/bɒks/",girl:"/gɜːl/",door:"/dɔː/"
+};
+const WORDPOOL = Object.keys(WORDIPA);
+let Q={mode:null,items:[],i:0,score:0,answered:false,played:false};
+
+function allPairs(){ let out=[]; Object.keys(MINPAIRS).forEach(k=>MINPAIRS[k].forEach(p=>out.push({k,p}))); return out; }
+
+function makeItems(mode,n){
+  n=n||8; const items=[];
+  if(mode==="listen"||mode==="pairs"){
+    const pool=shuffle(allPairs()).slice(0,n);
+    pool.forEach(({p})=>{
+      const answer=rnd(p);
+      let opts=[p[0],p[1]];
+      while(opts.length<(mode==="pairs"?2:4)){
+        const w=rnd(WORDPOOL);
+        if(!opts.includes(w)) opts.push(w);
+      }
+      items.push({q:answer,audio:answer,opts:shuffle(opts),answer});
+    });
+  } else if(mode==="ipa"){
+    shuffle(WORDPOOL).slice(0,n).forEach(w=>{
+      const answer=WORDIPA[w];
+      const opts=[answer];
+      while(opts.length<4){
+        const o=WORDIPA[rnd(WORDPOOL)];
+        if(!opts.includes(o)) opts.push(o);
+      }
+      items.push({q:w,word:w,opts:shuffle(opts),answer});
+    });
+  } else if(mode==="type"){
+    shuffle(WORDPOOL).slice(0,n).forEach(w=>{
+      items.push({q:w,audio:w,answer:w});
+    });
+  } else if(mode==="initial"){
+    const words=shuffle(WORDPOOL);
+    let wi=0;
+    while(items.length<n && wi<words.length*3){
+      const w=words[wi++%words.length];
+      const first=CONS.find(c=>c.ex[0]===w) || null;
+      const wantWord2Sound = first && Math.random()<0.5;
+      if(wantWord2Sound){
+        const sound=first.ipa;
+        const opts=[sound];
+        while(opts.length<3){ const c=rnd(CONS); if(opts.indexOf(c.ipa)<0) opts.push(c.ipa); }
+        items.push({q:w,audio:w,opts:shuffle(opts),answer:sound,kind:"word2sound"});
+      } else {
+        const target=WORDIPA[w];
+        const opts=[w];
+        while(opts.length<3){
+          const x=rnd(WORDPOOL);
+          if(opts.indexOf(x)<0 && WORDIPA[x]!==target) opts.push(x);
+        }
+        items.push({q:"",qipa:target,opts:shuffle(opts),answer:w,kind:"sound2word"});
+      }
+    }
+  }
+  return items;
+}
+
+function startQuiz(mode){
+  Q={mode,items:makeItems(mode,8),i:0,score:0,answered:false};
+  if(!Q.items.length){ toast("مفيش أسئلة"); return; }
+  go("quiz"); renderQ();
+}
+function renderQ(){
+  const box=document.getElementById("quizBox");
+  if(Q.i>=Q.items.length) return renderScore();
+  const it=Q.items[Q.i];
+  const pct=Math.round(Q.i/Q.items.length*100);
+  let head="";
+  if(Q.mode==="listen") head=`اسمع الكلمة، وبعدين اختار اللي سمعته`;
+  if(Q.mode==="pairs") head=`فيه صوتين قريبين. اختار الكلمة اللي سمعتها`;
+  if(Q.mode==="ipa") head=`إيه الرمز الصوتي للكلمة دي؟`;
+  if(Q.mode==="type") head=`اسمع واكتب الكلمة`;
+  if(Q.mode==="initial") head= it.kind==="sound2word" ? `أنهي كلمة بتبدأ بالصوت ده؟` : `الكلمة دي بتبدأ بأنهي صوت؟`;
+
+  let body="";
+  if(Q.mode==="listen"||Q.mode==="pairs"||Q.mode==="type"){
+    body=`<div class="btnrow" style="justify-content:center"><button class="btn primary" style="min-width:180px" onclick="playQ()">🔊 اسمع</button></div>`;
+  }
+  if(Q.mode==="initial" && it.kind==="sound2word"){
+    body=`<div style="text-align:center;margin:6px 0 14px"><div class="ipa" style="font-size:2.2rem;color:var(--brand-2)">${it.qipa}</div></div>`;
+  }
+  if(Q.mode==="initial" && it.kind==="word2sound"){
+    body=`<div class="btnrow" style="justify-content:center"><button class="btn primary" style="min-width:180px" onclick="playQ()">🔊 اسمع الكلمة</button></div>`;
+  }
+  if(Q.mode==="ipa"){
+    body=`<div class="qbig en" style="font-size:1.6rem">${it.word}</div><div class="btnrow" style="justify-content:center"><button class="btn ghost" onclick="playQ()">🔊 اسمعها</button></div>`;
+  }
+  if(Q.mode==="type"){
+    body+=`<div style="margin:10px 0"><input id="typeIn" class="typebox" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة هنا"></div>
+      <div class="btnrow"><button class="btn primary" onclick="checkType()">تحقّق</button><button class="btn ghost" onclick="hintType()">مساعدة</button><button class="btn ghost" onclick="skipType()">تخطي</button></div>`;
+  }
+  if(Q.mode!=="type"){
+    body+=`<div class="opts">${it.opts.map(o=>`<button class="opt ${Q.mode==="ipa"?"ipa":""}" onclick="answer('${o}')">${o}</button>`).join("")}</div>`;
+  }
+  box.innerHTML=`<div class="qwrap">
+    <div class="qmeta"><span>سؤال ${Q.i+1} من ${Q.items.length}</span><span>نتيجتك: ${Q.score}</span></div>
+    <div class="bar"><i style="width:${pct}%"></i></div>
+    <p class="qbig">${head}</p>
+    ${body}
+    <div class="fb" id="fb"></div>
+  </div>`;
+  Q.answered=false;
+  if(Q.mode!=="type") setTimeout(playQ,250);
+}
+function playQ(){ const it=Q.items[Q.i]; if(it && it.audio) say(it.audio); }
+
+function answer(val){
+  if(Q.answered) return;
+  Q.answered=true;
+  const it=Q.items[Q.i];
+  const ok = val===it.answer;
+  if(ok) Q.score++;
+  document.querySelectorAll("#quizBox .opt").forEach(b=>{
+    b.disabled=true;
+    if(b.textContent===it.answer) b.classList.add("correct");
+    else if(b.textContent===val) b.classList.add("wrong");
+  });
+  const fb=document.getElementById("fb");
+  fb.className="fb "+(ok?"ok":"no");
+  fb.textContent = ok? "صح ✅" : "غلط ❌ — الصح: "+it.answer;
+  if(!ok && it.audio) say(it.audio);
+  setTimeout(()=>{ Q.i++; renderQ(); }, ok?900:1700);
+}
+function checkType(){
+  if(Q.answered) return;
+  const inp=document.getElementById("typeIn");
+  const val=(inp.value||"").trim().toLowerCase();
+  const it=Q.items[Q.i];
+  if(!val) return;
+  Q.answered=true;
+  const ok=val===it.answer;
+  if(ok) Q.score++;
+  const fb=document.getElementById("fb");
+  fb.className="fb "+(ok?"ok":"no");
+  fb.textContent = ok? "صح ✅" : "غلط ❌ — الصح: "+it.answer;
+  inp.disabled=true;
+  if(!ok) say(it.answer);
+  setTimeout(()=>{ Q.i++; renderQ(); }, ok?900:1900);
+}
+function hintType(){
+  const it=Q.items[Q.i];
+  const fb=document.getElementById("fb");
+  fb.className="fb";
+  fb.textContent="الكلمة بتبدأ بـ "+it.answer[0].toUpperCase()+" وفيها "+it.answer.length+" حروف";
+  say(it.answer);
+}
+function skipType(){
+  const it=Q.items[Q.i];
+  const fb=document.getElementById("fb");
+  fb.className="fb no"; fb.textContent="الصح: "+it.answer;
+  Q.answered=true;
+  setTimeout(()=>{ Q.i++; renderQ(); },1500);
+}
+function renderScore(){
+  const n=Q.items.length, s=Q.score, pct=Math.round(s/n*100);
+  let msg = pct>=90?"ممتاز! 🎉" : pct>=70?"حلو جداً 👍" : pct>=50?"كويس، محتاج شوية تمرين 💪" : "خدها بهدوء، جرّب تاني 🌱";
+  document.getElementById("quizBox").innerHTML=`
+    <div class="qwrap">
+      <p class="qbig">خلصت! ${msg}</p>
+      <div class="score">
+        <div><b>${s}/${n}</b><span>صح</span></div>
+        <div><b>${pct}%</b><span>النسبة</span></div>
+      </div>
+      <div class="btnrow" style="justify-content:center">
+        <button class="btn primary" onclick="startQuiz('${Q.mode}')">أعد التمرين</button>
+        <button class="btn ghost" onclick="go('home')">الرئيسية</button>
+      </div>
+      <p class="lead" style="text-align:center;font-size:.85rem;margin-top:10px">أفضل طريقة: كرر التمرين 3 مرات في اليوم، وبعدين اسمع كلام إنجليزي حقيقي.</p>
+    </div>`;
+}
+
+/* ================= INIT ================= */
+document.getElementById("slowBtn").onclick=function(){
+  TTS.slow=!TTS.slow;
+  this.setAttribute("aria-pressed",TTS.slow?"true":"false");
+  toast(TTS.slow?"الصوت بقى بطيء":"الصوت رجع عادي");
+};
+document.getElementById("voiceBtn").onclick=function(){
+  if(!TTS.voice) TTS.pick();
+  if(!TTS.voice){ TTS.note(); toast("مفيش صوت إنجليزي"); return; }
+  TTS.speak("Hello. This is the English voice.");
+  toast("الصوت: "+TTS.voice.name);
+};
+if("speechSynthesis" in window){
+  speechSynthesis.onvoiceschanged=()=>{ TTS.pick(); };
+  setTimeout(()=>{ if(!TTS.pick()) TTS.note(); },1200);
+} else { TTS.note(); }
+
+renderABC(); renderDigraphs(); renderCVC(); renderOrder();
+renderCons(); renderVow(); renderPairs(); renderLength(); renderStress();
+renderConn(); renderInton(); renderErrors();
+
+/* deep links: #cons, #quiz ... */
+function applyHash(){ const h=(location.hash||"").replace("#",""); if(h && document.getElementById("view-"+h)) go(h); }
+window.addEventListener("hashchange",applyHash);
+applyHash();
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); });
+}
+</script>
+</body>
+</html>
