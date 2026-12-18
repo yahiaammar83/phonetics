@@ -106,19 +106,19 @@ li{margin-bottom:.35em}
 
 /* consonant table */
 .tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:#fff;-webkit-overflow-scrolling:touch}
-table.ctab{border-collapse:collapse;width:100%;min-width:330px;font-size:.72rem}
+table.ctab{border-collapse:collapse;width:100%;min-width:318px;font-size:.72rem}
 table.ctab th,table.ctab td{border:1px solid var(--line);padding:4px;text-align:center;vertical-align:middle}
-table.ctab thead th{background:#f3efe6;font-weight:700;font-size:.6rem;line-height:1.25;padding:5px 1px}
+table.ctab thead th{background:#f3efe6;font-weight:700;font-size:.56rem;line-height:1.25;padding:5px 1px}
 table.ctab thead th:first-child{position:sticky;right:0;z-index:3}
-table.ctab tbody th{background:#faf8f3;font-weight:600;font-size:.6rem;text-align:right;padding:5px 3px;line-height:1.25;white-space:nowrap;position:sticky;right:0;z-index:2;box-shadow:-1px 0 0 var(--line) inset}
+table.ctab tbody th{background:#faf8f3;font-weight:600;font-size:.58rem;text-align:center;padding:4px 2px;line-height:1.25;white-space:nowrap;position:sticky;right:0;z-index:2;box-shadow:-1px 0 0 var(--line) inset}
 table.ctab td{padding:3px}
 table.ctab .cell{
-  width:100%;min-width:34px;min-height:38px;border:0;background:none;border-radius:9px;cursor:pointer;
+  width:100%;min-width:30px;min-height:36px;border:0;background:none;border-radius:9px;cursor:pointer;
   font-family:"Charis SIL","Doulos SIL","Segoe UI",serif;font-size:.98rem;color:var(--ink);padding:5px 1px;
 }
 table.ctab .cell.vd{background:#eef6f4}
 table.ctab .cell:active{background:#d9ece7}
-table.ctab .cell small{display:block;font-size:.5rem;color:var(--muted);font-family:inherit;direction:rtl}
+table.ctab .cell small{display:block;font-size:.47rem;color:var(--muted);font-family:inherit;direction:rtl}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin:8px 0 2px}
 .legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-inline-end:5px;border:1px solid var(--line)}
 
@@ -213,6 +213,8 @@ nav.bottom button.on{color:var(--brand-2);font-weight:700}
 table.mini{width:100%;border-collapse:collapse;font-size:.88rem;margin:8px 0}
 table.mini th,table.mini td{border-bottom:1px solid var(--line);padding:7px 5px;text-align:right;vertical-align:top}
 table.mini th{background:#faf8f3;font-size:.8rem;color:var(--muted);font-weight:600}
+table.ctab th .lb{display:block}
+table.ctab th .sub{display:block;font-size:.5rem;font-weight:500;color:var(--muted)}
 table.mini td.ltr{direction:ltr;text-align:left;font-family:"Charis SIL","Doulos SIL","Segoe UI",serif}
 
 /* phonics grid */
@@ -1073,8 +1075,8 @@ function openOrder(i){
 
 /* ================= CONSONANTS ================= */
 const PLACES=["شفوي","شفوي-أسناني","أسناني","لثوي","لثوي-غاري","غاري","طبقي","حلقي"];
-const CROWS=[["انفجاري",0,"انفجاري مهموس"],["انفجاري",1,"انفجاري مجهور"],["مزدوج",0,"مزدوج مهموس"],["مزدوج",1,"مزدوج مجهور"],
-             ["احتكاكي",0,"احتكاكي مهموس"],["احتكاكي",1,"احتكاكي مجهور"],["أنفي",null,"أنفي"],["شبه ساكن",null,"شبه ساكن"],["جانبي",null,"جانبي"]];
+const CROWS=[["انفجاري",0,"انفجاري","مهموس"],["انفجاري",1,"انفجاري","مجهور"],["مزدوج",0,"مزدوج","مهموس"],["مزدوج",1,"مزدوج","مجهور"],
+             ["احتكاكي",0,"احتكاكي","مهموس"],["احتكاكي",1,"احتكاكي","مجهور"],["أنفي",null,"أنفي",""],["شبه ساكن",null,"شبه ساكن",""],["جانبي",null,"جانبي",""]];
 function consAt(place,manner,vd){
   return CONS.filter(c=>{
     const p=(c.place==="شفوي-طبقي"?"شفوي":c.place);
@@ -1085,8 +1087,8 @@ function consAt(place,manner,vd){
 }
 function renderCons(){
   let h=`<thead><tr><th></th>${PLACES.map(p=>`<th>${p}</th>`).join("")}</tr></thead><tbody>`;
-  CROWS.forEach(([manner,vd,label])=>{
-    h+=`<tr><th>${label}</th>`;
+  CROWS.forEach(([manner,vd,label,sub])=>{
+    h+=`<tr><th><span class="lb">${label}</span>${sub?`<span class="sub">${sub}</span>`:""}</th>`;
     PLACES.forEach(place=>{
       const list=consAt(place,manner,vd);
       h+=`<td>${list.map(c=>`<button class="cell ${c.vd?"vd":""}" onclick="openCons('${c.s}')">${c.s}<small>${c.ex[0]}</small></button>`).join("")}</td>`;
